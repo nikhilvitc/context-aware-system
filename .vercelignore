@@ -12,3 +12,6 @@ mobile
 .EasyOCR
 .git
 *.log
+!data/pages/
+!data/pages/**
+!data/rhyme_textvqa.db
