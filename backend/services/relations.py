@@ -159,7 +159,26 @@ def score_relations(
     width: int,
     height: int,
     top_k: int = 6,
-) -> list[dict[str, Any]]:
+    rhyme_text: str | None = None,
+) -> tuple[list[dict[str, Any]], dict | None]:
+    """Rank neighbours.
+
+    Rhyme mode uses the learned relation model. A page without rhyme text
+    keeps spatial ranking only, because it has no word/line/couplet structure.
+    """
+    if rhyme_text:
+        from services.relation_ranker import rank_neighbors
+
+        return rank_neighbors(
+            selected,
+            neighbors,
+            image,
+            width,
+            height,
+            rhyme_text,
+            top_k=top_k,
+        )
+
     diag = math.hypot(width, height)
     scored = []
     for item in neighbors:
@@ -185,4 +204,4 @@ def score_relations(
             }
         )
     scored.sort(key=lambda r: r["score"], reverse=True)
-    return scored[:top_k]
+    return scored[:top_k], None

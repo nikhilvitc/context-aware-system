@@ -30,6 +30,7 @@ backend/uploads/
 # ── RhymeTextVQA data / research artifacts ─────────────────────────────────────
 data/pages/
 data/exports/
+data/rhyme_assets/
 data/rhyme_textvqa.db
 research/checkpoints/
 *.pt
@@ -67,3 +68,4 @@ logs/
 
 # Node
 node_modules/
+.vercel

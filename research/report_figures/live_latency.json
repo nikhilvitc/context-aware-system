@@ -1,0 +1,48 @@
+{
+  "n": 10,
+  "median_ms": 740.1254794999659,
+  "p95_ms": 810.3780419996838,
+  "max_ms": 810.3780419996838,
+  "samples": [
+    {
+      "word": "Baa",
+      "explanation": "Baa is the noise a sheep makes. It sounds like “baa.”"
+    },
+    {
+      "word": "baa",
+      "explanation": "The sheep says “baa.” Can you spot the sheep in the picture?"
+    },
+    {
+      "word": "black",
+      "explanation": "Look at the picture. The sheep is black."
+    },
+    {
+      "word": "sheep",
+      "explanation": "The picture shows a black sheep. It has soft wool."
+    },
+    {
+      "word": "Have",
+      "explanation": "Have is a tiny word that helps the sentence work. In “Have you any wool?” it asks the sheep if it has wool."
+    },
+    {
+      "word": "you",
+      "explanation": "You means a small grammar word that holds the line together. Baa, baa, black sheep — Have you any wool?"
+    },
+    {
+      "word": "any",
+      "explanation": "“Any” is a word that asks if there is some of something. In the rhyme"
+    },
+    {
+      "word": "wool",
+      "explanation": "See the picture. The sheep has black wool."
+    },
+    {
+      "word": "Yes",
+      "explanation": "Yes is a tiny word"
+    },
+    {
+      "word": "sir",
+      "explanation": "Sir means a small grammar word that holds the line together. Yes sir, yes sir — Three bags full."
+    }
+  ]
+}

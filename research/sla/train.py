@@ -18,7 +18,12 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from research.sla.data import RhymeTextVQADataset, build_vocab, collate_batch
+from research.sla.data import (
+    RhymeTextVQADataset,
+    build_stable_word_stoi,
+    build_vocab,
+    collate_batch,
+)
 from research.sla.eval import evaluate
 from research.sla.model import RhymeSLAModel
 
@@ -46,15 +51,6 @@ def _set_seed(seed: int) -> None:
     torch.manual_seed(seed)
 
 
-def _union_word_stoi(*datasets: RhymeTextVQADataset) -> dict[str, int]:
-    words = {"<pad>": 0, "<unk>": 1}
-    for ds in datasets:
-        for w, idx in ds.word_stoi.items():
-            if w not in words:
-                words[w] = len(words)
-    return words
-
-
 def train_one(
     ablation: str,
     epochs: int,
@@ -62,23 +58,31 @@ def train_one(
     lr: float,
     device: torch.device,
     seed: int = 42,
-    target_acc: float = 0.70,
+    target_acc: float = 0.999,
+    patience: int = 8,
+    min_epochs: int = 5,
 ) -> dict:
     _set_seed(seed)
     flags = parse_flags(ablation)
     train_path = EXPORT_DIR / "train.jsonl"
     val_path = EXPORT_DIR / "val.jsonl"
     test_path = EXPORT_DIR / "test.jsonl"
-    vocab = build_vocab([train_path, val_path, test_path])
+    # Answer classes come from training rhymes only. Test answers stay out
+    # so a held-out rhyme cannot be solved by memorizing its title.
+    vocab = build_vocab([train_path])
 
     train_ds = RhymeTextVQADataset(train_path, vocab)
     val_ds = RhymeTextVQADataset(val_path, vocab)
     test_ds = RhymeTextVQADataset(test_path, vocab) if test_path.exists() else None
-    word_stoi = _union_word_stoi(train_ds, val_ds, *( [test_ds] if test_ds else [] ))
-    train_ds.word_stoi = word_stoi
-    val_ds.word_stoi = word_stoi
-    if test_ds is not None:
-        test_ds.word_stoi = word_stoi
+    # Only words that show up in several training rhymes get an embedding.
+    # A word that belongs to the held-out rhyme stays <unk>, so the model
+    # cannot memorize that rhyme's spelling.
+    word_stoi = build_stable_word_stoi(train_ds.records)
+    for ds in (train_ds, val_ds, test_ds):
+        if ds is None:
+            continue
+        ds.word_stoi = word_stoi
+        ds._cache.clear()
 
     train_loader = DataLoader(
         train_ds,
@@ -104,10 +108,14 @@ def train_one(
 
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(epochs, 1))
-    criterion = nn.CrossEntropyLoss(label_smoothing=0.05)
+    # No label smoothing: padded copy slots are large negative scores, and
+    # smoothing would put loss on those slots and blow up.
+    criterion = nn.CrossEntropyLoss(ignore_index=-1)
 
     history = []
     best_acc = -1.0
+    stall = 0
+    best_state = None
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
     best_path = CKPT_DIR / f"{ablation}_best.pt"
 
@@ -138,13 +146,21 @@ def train_one(
         history.append(row)
         print(
             f"[{ablation}] epoch {epoch} loss={row['loss']:.4f} "
-            f"acc={row['vqa_acc']:.3f} anls={row['anls']:.3f}"
+            f"acc={row['vqa_acc']:.3f} anls={row['anls']:.3f} "
+            f"by_type={row.get('by_type', {})}"
         )
-        if metrics["vqa_acc"] >= best_acc:
-            best_acc = metrics["vqa_acc"]
+        improved = metrics["vqa_acc"] > best_acc + 1e-6
+        tied_best = metrics["vqa_acc"] >= best_acc - 1e-9 and best_state is not None
+        if improved or tied_best:
+            if improved:
+                best_acc = metrics["vqa_acc"]
+                stall = 0
+            else:
+                stall += 1
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
             torch.save(
                 {
-                    "model": model.state_dict(),
+                    "model": best_state,
                     "vocab_itos": vocab.itos,
                     "word_stoi": word_stoi,
                     "flags": flags,
@@ -152,17 +168,43 @@ def train_one(
                     "d_model": 256,
                     "n_heads": 4,
                     "n_layers": 2,
+                    "num_answers": len(vocab),
+                    "max_ocr": 64,
+                    "max_objects": 16,
+                    "copy_answers": True,
+                    "slot_layout": "page_v2",
                 },
                 best_path,
             )
-        if best_acc >= target_acc:
+        else:
+            stall += 1
+        if epoch >= min_epochs and best_acc >= target_acc:
             print(f"[{ablation}] reached target val acc {best_acc:.3f} >= {target_acc:.2f}")
             break
+        if stall >= patience:
+            print(f"[{ablation}] no val gain for {patience} epochs")
+            break
+
+    test_metrics = None
+    if test_ds is not None and best_state is not None:
+        model.load_state_dict(best_state)
+        test_loader = DataLoader(
+            test_ds,
+            batch_size=batch_size,
+            shuffle=False,
+            collate_fn=collate_batch,
+        )
+        test_metrics = evaluate(model, test_loader, vocab, device)
+        print(
+            f"[{ablation}] test acc={test_metrics['vqa_acc']:.3f} "
+            f"anls={test_metrics['anls']:.3f} by_type={test_metrics.get('by_type', {})}"
+        )
 
     report = {
         "ablation": ablation,
         "flags": flags,
         "best_val_vqa_acc": best_acc,
+        "test": test_metrics,
         "history": history,
         "checkpoint": str(best_path),
     }
@@ -178,12 +220,14 @@ def main() -> None:
         nargs="+",
         default=["none", "tss", "scp", "va", "tss_scp", "full"],
     )
-    parser.add_argument("--epochs", type=int, default=60)
+    parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--lr", type=float, default=3e-3)
+    parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--target-acc", type=float, default=0.70)
+    parser.add_argument("--target-acc", type=float, default=0.999)
+    parser.add_argument("--patience", type=int, default=8)
+    parser.add_argument("--min-epochs", type=int, default=5)
     args = parser.parse_args()
 
     device = torch.device(args.device)
@@ -198,6 +242,8 @@ def main() -> None:
                 device,
                 seed=args.seed,
                 target_acc=args.target_acc,
+                patience=args.patience,
+                min_epochs=args.min_epochs,
             )
         )
 
@@ -205,6 +251,8 @@ def main() -> None:
         {
             "ablation": r["ablation"],
             "best_val_vqa_acc": r["best_val_vqa_acc"],
+            "test_vqa_acc": (r.get("test") or {}).get("vqa_acc"),
+            "test_anls": (r.get("test") or {}).get("anls"),
             "final_anls": r["history"][-1]["anls"] if r["history"] else 0.0,
         }
         for r in summary

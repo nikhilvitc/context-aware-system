@@ -10,7 +10,7 @@ CPU-friendly first version of the Tap2Explain backend.
 - OCR text + bounding boxes, or native PDF text-layer extraction when available
 - Per-document/page result caching (OCR/text-layer only runs once per page)
 - Tap-coordinate based context selection
-- Gemini-backed explanation service
+- Explanation service for the tapped word and its context
 
 ## Setup
 
@@ -79,7 +79,7 @@ nearby context, using the cached results (no re-parsing the file).
 ### POST /api/explain
 
 Same request shape as `/api/context`. Returns the selected text, its
-context, and a Gemini-generated explanation.
+context, and a short explanation.
 
 ## Next steps
 

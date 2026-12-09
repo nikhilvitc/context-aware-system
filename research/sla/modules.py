@@ -38,8 +38,10 @@ class TSSModule(nn.Module):
         ctx = self.context_embed.view(1, 1, d).expand(b, n, d)
         if line_index is not None:
             # Same-line neighbors get a small additive boost on the context token.
+            # Padding uses line id -1 and must not count as one verse line.
             same = torch.zeros(b, n, device=ocr_feats.device)
-            same[:, 1:] = (line_index[:, 1:] == line_index[:, :-1]).float()
+            valid = (line_index[:, 1:] >= 0) & (line_index[:, :-1] >= 0)
+            same[:, 1:] = ((line_index[:, 1:] == line_index[:, :-1]) & valid).float()
             ctx = ctx + same.unsqueeze(-1) * self.line_bias * ocr_feats
         # Interleave token, context, token, context, ...
         stacked = torch.stack([ocr_feats, ctx], dim=2)  # [B, N, 2, D]
@@ -150,6 +152,7 @@ class RelationAwareAttention(nn.Module):
         self,
         x: torch.Tensor,
         bias: Optional[torch.Tensor] = None,
+        mask: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
         b, n, d = x.shape
         qkv = self.qkv(x).reshape(b, n, 3, self.n_heads, self.d_head)
@@ -160,6 +163,13 @@ class RelationAwareAttention(nn.Module):
             # bias may be over OCR length; crop/pad to n if needed
             h = min(bias.shape[-1], n)
             att[:, :, :h, :h] = att[:, :, :h, :h] + bias[:, :, :h, :h]
+        if mask is not None:
+            # mask: [B, N], True where the OCR token is real
+            att = att.masked_fill(~mask[:, None, None, :], -1e4)
         att = self.dropout(F.softmax(att, dim=-1))
+        if mask is not None:
+            att = att * mask[:, None, None, :].float()
         y = (att @ v).transpose(1, 2).reshape(b, n, d)
+        if mask is not None:
+            y = y * mask.unsqueeze(-1).float()
         return self.out(y)

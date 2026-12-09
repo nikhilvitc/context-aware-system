@@ -4,8 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import json
-import os
 import sys
 from pathlib import Path
 
@@ -133,35 +131,8 @@ def template_qa_for_page(page_id: str, rhyme_id: str) -> list[dict]:
 
 
 def maybe_llm_enrich(pairs: list[dict], rhyme: dict) -> list[dict]:
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key or api_key.startswith("your_"):
-        return pairs
-    try:
-        from google import genai
-
-        client = genai.Client(api_key=api_key)
-        prompt = (
-            "Create one simple question a child could answer from this rhyme. "
-            "Return JSON with keys question and answer only. Answer must be 1-3 words.\n\n"
-            f"Title: {rhyme['title']}\n"
-            f"Text:\n" + "\n".join(rhyme["lines"])
-        )
-        interaction = client.interactions.create(model="gemini-3.6-flash", input=prompt)
-        text = interaction.output_text.strip()
-        start = text.find("{")
-        end = text.rfind("}")
-        if start >= 0 and end > start:
-            data = json.loads(text[start : end + 1])
-            pairs.append(
-                _pair(
-                    f"qa_{rhyme['rhyme_id']}_llm0",
-                    data["question"],
-                    str(data["answer"]),
-                    "text",
-                )
-            )
-    except Exception:
-        return pairs
+    """Kept so older callers still run. Questions come from the page, not an API."""
+    del rhyme
     return pairs
 
 

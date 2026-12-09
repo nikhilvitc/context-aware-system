@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Sidebar from "./components/Sidebar.jsx";
 import ImageStage from "./components/ImageStage.jsx";
 import PageNav from "./components/PageNav.jsx";
 import ContextPanel from "./components/ContextPanel.jsx";
 import RelationLegend from "./components/RelationLegend.jsx";
 import EmptyState from "./components/EmptyState.jsx";
+import SoundBar from "./components/SoundBar.jsx";
 import {
   uploadDocument,
   documentPageUrl,
@@ -13,6 +14,7 @@ import {
   listRhymes,
   openRhyme,
 } from "./api.js";
+import { speak, speakRhyme, speakTap, speechSupported, stopSpeech } from "./speech.js";
 
 let localIdCounter = 0;
 function makeLocalId() {
@@ -32,13 +34,32 @@ export default function App() {
   const [explanation, setExplanation] = useState(null);
   const [explanationLoading, setExplanationLoading] = useState(false);
   const [explanationError, setExplanationError] = useState(null);
+  const [activity, setActivity] = useState(null);
 
   const [showRelations, setShowRelations] = useState(true);
   const [kidsMode, setKidsMode] = useState(false);
   const [rhymes, setRhymes] = useState([]);
   const [rhymesLoading, setRhymesLoading] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const speakGen = useRef(0);
 
   const apiMode = kidsMode ? "rhyme_kids" : "default";
+
+  const runSpeak = async (fn) => {
+    const gen = ++speakGen.current;
+    setSpeaking(true);
+    try {
+      await fn();
+    } finally {
+      if (speakGen.current === gen) setSpeaking(false);
+    }
+  };
+
+  const handleStopSound = () => {
+    speakGen.current += 1;
+    stopSpeech();
+    setSpeaking(false);
+  };
 
   const patchDocument = (localId, patch) => {
     setDocuments((prev) =>
@@ -47,11 +68,13 @@ export default function App() {
   };
 
   const resetSelectionState = () => {
+    handleStopSound();
     setClickPoint(null);
     setSelection(null);
     setContextError(null);
     setExplanation(null);
     setExplanationError(null);
+    setActivity(null);
   };
 
   useEffect(() => {
@@ -143,6 +166,8 @@ export default function App() {
           status: "ready",
           mode: data.mode || "rhyme_kids",
           rhymeId: data.rhyme_id,
+          rhymeTitle: data.rhyme_title,
+          rhymeText: data.rhyme_text,
         });
         setActiveDocumentId(localId);
         resetSelectionState();
@@ -181,14 +206,17 @@ export default function App() {
     setContextError(null);
     setExplanation(null);
     setExplanationError(null);
+    setActivity(null);
     setExplanationLoading(true);
+
+    const kids = effectiveKidsMode;
 
     getContext(documentId, page, x, y, mode)
       .then((data) => {
         if (!data.selected_text) {
           setSelection(null);
           setContextError(
-            effectiveKidsMode
+            kids
               ? "Nothing found there — try a word or a picture."
               : "No text found near that point."
           );
@@ -200,6 +228,7 @@ export default function App() {
           bbox: data.bbox,
           context: data.context,
           objectMeta: data.object_meta,
+          hierarchy: data.hierarchy,
         });
       })
       .catch((err) => {
@@ -208,15 +237,52 @@ export default function App() {
       });
 
     getExplanation(documentId, page, x, y, mode)
-      .then((data) => setExplanation(data.explanation))
+      .then((data) => {
+        setExplanation(data.explanation);
+        setActivity(data.activity || null);
+      })
       .catch((err) => setExplanationError(err.message || "Could not generate explanation."))
       .finally(() => setExplanationLoading(false));
+  };
+
+  // Speak the tapped word, then the explanation, for rhymes and uploaded pages.
+  useEffect(() => {
+    if (!explanation || !selection?.selectedText) return;
+    if (!speechSupported()) return;
+    runSpeak(() => speakTap(selection.selectedText, explanation));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [explanation]);
+
+  const handlePlayRhyme = () => {
+    if (!activeDocument) return;
+    const title = activeDocument.rhymeTitle || activeDocument.filename;
+    const body =
+      activeDocument.rhymeText ||
+      activePageData?.results?.map((t) => t.text).join(" ") ||
+      "";
+    runSpeak(() => speakRhyme(title, body));
+  };
+
+  const handlePlayPage = () => {
+    const body = activePageData?.results?.map((token) => token.text).filter(Boolean).join(" ") || "";
+    if (!body) return;
+    runSpeak(() => speak(body, { rate: 1.05, pitch: 0.96 }));
+  };
+
+  const handleReplayTap = () => {
+    if (!selection?.selectedText) return;
+    runSpeak(() => speakTap(selection.selectedText, explanation));
+  };
+
+  const handleSpeakExplanation = () => {
+    if (!explanation) return;
+    runSpeak(() => speak(explanation));
   };
 
   const isUploading = documents.some((doc) => doc.status === "uploading");
 
   return (
-    <div className={`app-shell ${effectiveKidsMode ? "kids-shell" : ""}`}>
+    <div className="app-shell kids-shell">
       <Sidebar
         documents={documents}
         activeDocumentId={activeDocumentId}
@@ -240,8 +306,8 @@ export default function App() {
             </h1>
             <p className="subtitle">
               {effectiveKidsMode
-                ? "Tap a word or picture — TSS, SCP, and VA find the rhyme context."
-                : "Tap a word to see its spatial context, ahead of multimodal fusion."}
+                ? "Tap a word or picture to hear it — or press Play rhyme for the full verse."
+                : "Tap a word to hear it, then read the explanation aloud."}
             </p>
           </div>
           <RelationLegend kidsMode={effectiveKidsMode} />
@@ -290,6 +356,15 @@ export default function App() {
                 />
               </div>
 
+              <SoundBar
+                speaking={speaking}
+                onPlayRhyme={effectiveKidsMode ? handlePlayRhyme : handlePlayPage}
+                onStop={handleStopSound}
+                onReplayTap={handleReplayTap}
+                canReplayTap={Boolean(selection?.selectedText)}
+                playLabel={effectiveKidsMode ? "Play rhyme" : "Play page"}
+              />
+
               <ImageStage
                 imageUrl={documentPageUrl(activeDocument.documentId, activeDocument.page)}
                 ocrResults={activePageData.results}
@@ -311,6 +386,13 @@ export default function App() {
               showRelations={showRelations}
               onToggleRelations={setShowRelations}
               kidsMode={effectiveKidsMode}
+              activity={activity}
+              onSpeakWord={() =>
+                selection?.selectedText &&
+                runSpeak(() => speak(selection.selectedText))
+              }
+              onSpeakExplanation={handleSpeakExplanation}
+              speaking={speaking}
             />
           </div>
         )}

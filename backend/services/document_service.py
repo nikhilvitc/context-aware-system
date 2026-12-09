@@ -1,6 +1,5 @@
 import os
 
-import fitz
 from PIL import Image
 
 PDF_RENDER_ZOOM = 2.0
@@ -63,6 +62,8 @@ class DocumentStore:
         return document
 
     def ingest_pdf(self, document_id, filename, contents):
+        import fitz
+
         page_dir = self._page_dir(document_id)
         pdf = fitz.open(stream=contents, filetype="pdf")
         matrix = fitz.Matrix(PDF_RENDER_ZOOM, PDF_RENDER_ZOOM)

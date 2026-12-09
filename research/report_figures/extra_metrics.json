@@ -1,0 +1,749 @@
+{
+  "seed_statistics": {
+    "none": {
+      "test_mean": 73.04964539007092,
+      "test_sd": 8.05518914297911,
+      "ci95": [
+        53.03944626471469,
+        93.05984451542716
+      ],
+      "cv": 11.027006496699558,
+      "correct_per_seed": [
+        98,
+        95,
+        116
+      ],
+      "anls_mean": 73.84554767533491,
+      "anls_minus_acc": 0.7959022852639919,
+      "val_minus_test": 0.04559270516717125,
+      "macro_type_mean": 71.62058371735792,
+      "macro_type_sd": 8.824609888244812,
+      "worst_type_mean": 50.883256528417824,
+      "delta_vs_none": 0.0,
+      "rel_error_reduction": 0.0,
+      "welch_t": null,
+      "welch_p": null,
+      "cohen_d": null
+    },
+    "tss": {
+      "test_mean": 77.77777777777777,
+      "test_sd": 0.8189365520420272,
+      "ci95": [
+        75.74342660531939,
+        79.81212895023616
+      ],
+      "cv": 1.052918424054035,
+      "correct_per_seed": [
+        109,
+        109,
+        111
+      ],
+      "anls_mean": 77.93538219070133,
+      "anls_minus_acc": 0.15760441292356595,
+      "val_minus_test": -2.301587301587304,
+      "macro_type_mean": 75.5741404486924,
+      "macro_type_sd": 0.6810468691415513,
+      "worst_type_mean": 61.29032258064516,
+      "delta_vs_none": 4.72813238770685,
+      "rel_error_reduction": 17.543859649122787,
+      "welch_t": 1.011443474848346,
+      "welch_p": 0.4164225705466137,
+      "cohen_d": 0.8258401390153332
+    },
+    "scp": {
+      "test_mean": 76.12293144208037,
+      "test_sd": 0.40946827602101354,
+      "ci95": [
+        75.10575585585119,
+        77.14010702830956
+      ],
+      "cv": 0.5379039775058656,
+      "correct_per_seed": [
+        107,
+        107,
+        108
+      ],
+      "anls_mean": 77.09613869188338,
+      "anls_minus_acc": 0.9732072498030012,
+      "val_minus_test": 1.4961161769672344,
+      "macro_type_mean": 74.19994879672299,
+      "macro_type_sd": 0.3436608745176301,
+      "worst_type_mean": 60.90629800307219,
+      "delta_vs_none": 3.0732860520094505,
+      "rel_error_reduction": 11.403508771929802,
+      "welch_t": 0.6599750073368513,
+      "welch_p": 0.5768053339380171,
+      "cohen_d": 0.53886733698829
+    },
+    "va": {
+      "test_mean": 75.6501182033097,
+      "test_sd": 5.508832244790086,
+      "ci95": [
+        61.96542027632042,
+        89.33481613029898
+      ],
+      "cv": 7.2819876235818946,
+      "correct_per_seed": [
+        113,
+        98,
+        109
+      ],
+      "anls_mean": 76.43814026792751,
+      "anls_minus_acc": 0.7880220646178154,
+      "val_minus_test": -1.3644039175954106,
+      "macro_type_mean": 73.64311315924219,
+      "macro_type_sd": 5.030221145867221,
+      "worst_type_mean": 56.336405529953915,
+      "delta_vs_none": 2.600472813238781,
+      "rel_error_reduction": 9.649122807017582,
+      "welch_t": 0.461549747063181,
+      "welch_p": 0.6713541543236722,
+      "cohen_d": 0.3768537904051441
+    },
+    "tss_scp": {
+      "test_mean": 74.94089834515366,
+      "test_sd": 5.688515090078461,
+      "ci95": [
+        60.809843486028925,
+        89.07195320427839
+      ],
+      "cv": 7.5906684009564325,
+      "correct_per_seed": [
+        105,
+        114,
+        98
+      ],
+      "anls_mean": 75.85500394011034,
+      "anls_minus_acc": 0.9141055949566711,
+      "val_minus_test": -1.6075650118203224,
+      "macro_type_mean": 74.26181942310974,
+      "macro_type_sd": 5.090948652723401,
+      "worst_type_mean": 59.523809523809526,
+      "delta_vs_none": 1.8912529550827344,
+      "rel_error_reduction": 7.017543859649093,
+      "welch_t": 0.33218191941495867,
+      "welch_p": 0.7581906322866722,
+      "cohen_d": 0.2712254014483232
+    },
+    "full": {
+      "test_mean": 72.10401891252955,
+      "test_sd": 5.227740989951769,
+      "ci95": [
+        59.11759037212736,
+        85.09044745293174
+      ],
+      "cv": 7.250276848359339,
+      "correct_per_seed": [
+        110,
+        99,
+        96
+      ],
+      "anls_mean": 73.36091410559494,
+      "anls_minus_acc": 1.2568951930654084,
+      "val_minus_test": 0.7531239446133071,
+      "macro_type_mean": 70.317507727902,
+      "macro_type_sd": 5.326783886402716,
+      "worst_type_mean": 55.35714285714286,
+      "delta_vs_none": -0.9456264775413672,
+      "rel_error_reduction": -3.5087719298245466,
+      "welch_t": -0.17056057308448766,
+      "welch_p": 0.8741428261106026,
+      "cohen_d": -0.1392621247645577
+    }
+  },
+  "ranker": {
+    "pairs": 37,
+    "related_pairs": 32,
+    "rhymes": 10,
+    "types_used": 12,
+    "type": {
+      "learned_loro": {
+        "accuracy": 0.7027027027027027,
+        "macro_precision": 0.4954545454545454,
+        "macro_recall": 0.5416666666666666,
+        "macro_f1": 0.49533146591970123,
+        "per_class": {
+          "character_action": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "character_place": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 7,
+            "fp": 0,
+            "fn": 0
+          },
+          "characters_together": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "couplet_rhyme": {
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "f1": 0.7058823529411764,
+            "tp": 6,
+            "fp": 5,
+            "fn": 0
+          },
+          "object_action": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "object_attribute": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "object_colour": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "objects_together": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2
+          },
+          "quantity": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "rhyme_repetition": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "sound_of": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285715,
+            "tp": 2,
+            "fp": 3,
+            "fn": 0
+          },
+          "unrelated": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 5
+          }
+        },
+        "kappa": 0.6599832915622391
+      },
+      "learned_resubstitution": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "character_action": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "character_place": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 7,
+            "fp": 0,
+            "fn": 0
+          },
+          "characters_together": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "couplet_rhyme": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "object_action": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "object_attribute": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "object_colour": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "objects_together": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "rhyme_repetition": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "sound_of": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "unrelated": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "kappa": 1.0
+      },
+      "rule_flags": {
+        "accuracy": 0.972972972972973,
+        "macro_precision": 0.9583333333333334,
+        "macro_recall": 0.9861111111111112,
+        "macro_f1": 0.9646464646464646,
+        "per_class": {
+          "character_action": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "character_place": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 7,
+            "fp": 0,
+            "fn": 0
+          },
+          "characters_together": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "couplet_rhyme": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "tp": 5,
+            "fp": 0,
+            "fn": 1
+          },
+          "object_action": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "object_attribute": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "object_colour": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "objects_together": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "rhyme_repetition": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "sound_of": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "unrelated": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "kappa": 0.9694971145919209
+      },
+      "majority": {
+        "accuracy": 0.1891891891891892,
+        "macro_precision": 0.015765765765765768,
+        "macro_recall": 0.08333333333333333,
+        "macro_f1": 0.026515151515151516,
+        "per_class": {
+          "character_action": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "character_place": {
+            "precision": 0.1891891891891892,
+            "recall": 1.0,
+            "f1": 0.3181818181818182,
+            "tp": 7,
+            "fp": 30,
+            "fn": 0
+          },
+          "characters_together": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "couplet_rhyme": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6
+          },
+          "object_action": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "object_attribute": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "object_colour": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "objects_together": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "quantity": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "rhyme_repetition": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "sound_of": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "unrelated": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          }
+        },
+        "kappa": 0.0,
+        "label": "character_place"
+      }
+    },
+    "relatedness": {
+      "learned_loro": {
+        "precision": 1.0,
+        "recall": 0.8125,
+        "f1": 0.896551724137931,
+        "tp": 26,
+        "fp": 0,
+        "fn": 6,
+        "accuracy": 0.8378378378378378
+      },
+      "fixed_blend": {
+        "precision": 0.8648648648648649,
+        "recall": 1.0,
+        "f1": 0.927536231884058,
+        "tp": 32,
+        "fp": 5,
+        "fn": 0,
+        "accuracy": 0.8648648648648649
+      },
+      "same_line": {
+        "precision": 1.0,
+        "recall": 0.53125,
+        "f1": 0.6938775510204082,
+        "tp": 17,
+        "fp": 0,
+        "fn": 15,
+        "accuracy": 0.5945945945945946
+      },
+      "rule_flags": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0
+      }
+    },
+    "ranking": {
+      "learned_loro": {
+        "queries": 21,
+        "mrr": 0.753968253968254,
+        "p_at_1": 0.6190476190476191,
+        "hit_at_3": 0.9523809523809523,
+        "ndcg_at_3": 0.7418535613782147,
+        "mean_candidates": 8.285714285714286
+      },
+      "rule_flags": {
+        "queries": 21,
+        "mrr": 0.6444444444444444,
+        "p_at_1": 0.47619047619047616,
+        "hit_at_3": 0.8571428571428571,
+        "ndcg_at_3": 0.6631265353632391,
+        "mean_candidates": 8.285714285714286
+      },
+      "fixed_blend": {
+        "queries": 21,
+        "mrr": 0.33274463631606493,
+        "p_at_1": 0.14285714285714285,
+        "hit_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.19963677626314022,
+        "mean_candidates": 8.285714285714286
+      },
+      "nearest_word": {
+        "queries": 21,
+        "mrr": 0.29034100819815106,
+        "p_at_1": 0.047619047619047616,
+        "hit_at_3": 0.38095238095238093,
+        "ndcg_at_3": 0.1829589865711775,
+        "mean_candidates": 8.285714285714286
+      }
+    }
+  },
+  "readability": {
+    "relation_label_wording": {
+      "texts": 32,
+      "words_per_sentence": 7.6875,
+      "syllables_per_word": 1.5284552845528456,
+      "flesch_reading_ease": 69.72487042682928,
+      "fk_grade": 5.443897357723582,
+      "jargon_rate": 84.375,
+      "polysyllable_rate": 17.479674796747968
+    },
+    "kid_sentence": {
+      "texts": 32,
+      "words_per_sentence": 4.28125,
+      "syllables_per_word": 1.145985401459854,
+      "flesch_reading_ease": 105.53916628649635,
+      "fk_grade": -0.39768476277372145,
+      "jargon_rate": 0.0,
+      "polysyllable_rate": 1.4598540145985401
+    },
+    "offline_object_template": {
+      "texts": 33,
+      "words_per_sentence": 7.287878787878788,
+      "syllables_per_word": 1.1288981288981288,
+      "flesch_reading_ease": 103.93302132552134,
+      "fk_grade": 0.5732706482706469,
+      "jargon_rate": 18.181818181818183,
+      "polysyllable_rate": 2.8066528066528065
+    },
+    "examples": [
+      {
+        "old": "sheep\u2013black is an object\u2013colour relation.",
+        "new": "The sheep is black."
+      },
+      {
+        "old": "sheep\u2013wool is an object\u2013attribute relation.",
+        "new": "The sheep has wool."
+      },
+      {
+        "old": "bag\u2013wool is an object\u2013attribute relation.",
+        "new": "The bag has wool."
+      },
+      {
+        "old": "sheep\u2013baa is the sound a character makes.",
+        "new": "Sheep goes \u201cbaa\u201d."
+      }
+    ]
+  },
+  "tap_grounding": {
+    "pages": 36,
+    "words": 795,
+    "objects": 99,
+    "conditions": {
+      "centre": {
+        "all": 100.0,
+        "word": 100.0,
+        "object": 100.0,
+        "taps": 894
+      },
+      "uniform_inside": {
+        "all": 100.0,
+        "word": 100.0,
+        "object": 100.0,
+        "taps": 8940
+      },
+      "noise_4px": {
+        "all": 100.0,
+        "word": 100.0,
+        "object": 100.0,
+        "taps": 8940
+      },
+      "noise_8px": {
+        "all": 99.83221476510067,
+        "word": 99.81132075471699,
+        "object": 100.0,
+        "taps": 8940
+      },
+      "noise_12px": {
+        "all": 97.86353467561521,
+        "word": 97.59748427672956,
+        "object": 100.0,
+        "taps": 8940
+      },
+      "noise_16px": {
+        "all": 91.91275167785234,
+        "word": 90.90566037735849,
+        "object": 100.0,
+        "taps": 8940
+      }
+    },
+    "median_word_box": [
+      69.0,
+      23.0
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 """Bundled public-domain nursery rhymes (Mother Goose tradition).
 
-Texts are long out of copyright. Illustrations in this pipeline are
-procedurally drawn (not third-party images), so pages remain redistributable.
+Texts are long out of copyright. Page art prefers Wikimedia Commons
+public-domain plates (Denslow / Real Mother Goose); see fetch_illustrations.py.
 """
 
 from __future__ import annotations
@@ -14,7 +14,8 @@ LICENSE_NAME = "Public Domain"
 LICENSE_URL = "https://creativecommons.org/publicdomain/mark/1.0/"
 LICENSE_NOTES = (
     "Classic nursery rhyme wording is public domain. "
-    "Page images in this project are synthesized locally."
+    "Illustrations are public-domain / Wikimedia Commons art when available "
+    "(Denslow, Blanche Fisher Wright, etc.); see data/rhyme_assets/."
 )
 
 # Each rhyme: id, title, lines, objects for illustration seed labels.

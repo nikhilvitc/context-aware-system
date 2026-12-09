@@ -14,13 +14,14 @@ from models.schemas import (
     ExplainResponse,
     RhymeSummary,
 )
-from services.ocr_service import OCRService
 from services.document_service import DocumentStore
-from services.context import find_context
+from services.context import find_context, point_inside_bbox
 from services.relations import find_tap_target, score_relations
+from services.adaptive_policy import decide_activity
 from services.rhyme_store import RhymeStore
 from services.explain import (
     generate_explanation,
+    generate_picture_explanation,
     generate_rhyme_kids_explanation,
     fallback_rhyme_kids_explanation,
     fallback_text_explanation,
@@ -41,11 +42,12 @@ app.add_middleware(
         "http://localhost:5174",
         "http://127.0.0.1:5174",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-UPLOAD_DIR = "uploads"
+UPLOAD_DIR = "/tmp/uploads" if os.environ.get("VERCEL") else "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 ALLOWED_CONTENT_TYPES = {
@@ -55,7 +57,26 @@ ALLOWED_CONTENT_TYPES = {
     "application/pdf": ".pdf",
 }
 
-ocr_service = OCRService()
+class _LazyOCR:
+    """EasyOCR is loaded on the first upload, not when the rhyme API starts."""
+
+    def __init__(self):
+        self._reader = None
+
+    def extract_text(self, image_path: str):
+        if self._reader is None:
+            try:
+                from services.ocr_service import OCRService
+            except ImportError as exc:
+                raise RuntimeError(
+                    "Reading a new photo needs the local backend. "
+                    "The deployed app opens the rhyme book without that."
+                ) from exc
+            self._reader = OCRService()
+        return self._reader.extract_text(image_path)
+
+
+ocr_service = _LazyOCR()
 document_store = DocumentStore(ocr_service, UPLOAD_DIR)
 rhyme_store = RhymeStore()
 
@@ -71,13 +92,22 @@ def health():
 
 
 def _serialize_document(document_id: str, document: dict) -> dict:
+    pages = document["pages"]
+    rhyme_title = document.get("rhyme_title")
+    rhyme_text = document.get("rhyme_text")
+    if pages and not rhyme_title:
+        rhyme_title = pages[0].get("rhyme_title")
+    if pages and not rhyme_text:
+        rhyme_text = pages[0].get("rhyme_text")
     return {
         "document_id": document_id,
         "filename": document["filename"],
         "doc_type": document["doc_type"],
-        "page_count": len(document["pages"]),
+        "page_count": len(pages),
         "mode": document.get("mode"),
         "rhyme_id": document.get("rhyme_id"),
+        "rhyme_title": rhyme_title,
+        "rhyme_text": rhyme_text,
         "pages": [
             {
                 "page_number": page["page_number"],
@@ -87,7 +117,7 @@ def _serialize_document(document_id: str, document: dict) -> dict:
                 "results": page["results"],
                 "objects": page.get("objects", []),
             }
-            for page in document["pages"]
+            for page in pages
         ],
     }
 
@@ -103,13 +133,16 @@ async def upload_document(file: UploadFile = File(...)):
     document_id = str(uuid.uuid4())
     contents = await file.read()
 
-    if file.content_type == "application/pdf":
-        document = document_store.ingest_pdf(document_id, file.filename, contents)
-    else:
-        extension = ALLOWED_CONTENT_TYPES[file.content_type]
-        document = document_store.ingest_image(
-            document_id, file.filename, extension, contents
-        )
+    try:
+        if file.content_type == "application/pdf":
+            document = document_store.ingest_pdf(document_id, file.filename, contents)
+        else:
+            extension = ALLOWED_CONTENT_TYPES[file.content_type]
+            document = document_store.ingest_image(
+                document_id, file.filename, extension, contents
+            )
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     return _serialize_document(document_id, document)
 
@@ -150,8 +183,38 @@ def _load_page_image(page: dict):
         return None
 
 
+def _hits_text(results: list, x: int, y: int) -> bool:
+    for item in results:
+        bbox = item.get("bbox")
+        if bbox and point_inside_bbox(x, y, bbox):
+            return True
+    return False
+
+
+def _picture_tap(page: dict, x: int, y: int):
+    """A tap on the drawing, not on a word. Uploaded pages have no object boxes."""
+    pad = 28
+    selected = {
+        "text": "the picture",
+        "label": "picture",
+        "bbox": [
+            [x - pad, y - pad],
+            [x + pad, y - pad],
+            [x + pad, y + pad],
+            [x - pad, y + pad],
+        ],
+        "tap": (x, y),
+    }
+    _selected, context = find_context(page.get("results") or [], x, y)
+    return selected, "object", context or [], {"label": "picture"}, None
+
+
 def _resolve_selection(page: dict, x: int, y: int, mode: str):
     objects = page.get("objects") or []
+    results = page.get("results") or []
+    # Uploaded pages have no labelled pictures. A tap off the words is the drawing.
+    if not objects and page.get("path") and results and not _hits_text(results, x, y):
+        return _picture_tap(page, x, y)
     if mode == "rhyme_kids":
         selected, selected_type = find_tap_target(page["results"], objects, x, y)
         if selected is None:
@@ -168,12 +231,13 @@ def _resolve_selection(page: dict, x: int, y: int, mode: str):
                     "line_index": None,
                 }
             )
-        context = score_relations(
+        context, hierarchy = score_relations(
             selected,
             neighbors,
             image,
             page["width"],
             page["height"],
+            rhyme_text=page.get("rhyme_text"),
         )
         object_meta = None
         if selected_type == "object":
@@ -182,10 +246,10 @@ def _resolve_selection(page: dict, x: int, y: int, mode: str):
                 "attributes": selected.get("attributes", {}),
                 "relation_hint": selected.get("relation_hint"),
             }
-        return selected, selected_type, context, object_meta
+        return selected, selected_type, context, object_meta, hierarchy
 
     selected, context = find_context(page["results"], x, y)
-    return selected, "text", context or [], None
+    return selected, "text", context or [], None, None
 
 
 @app.post("/api/context", response_model=ContextResponse)
@@ -195,7 +259,7 @@ def get_context(request: ContextRequest):
     if page is None:
         raise HTTPException(status_code=404, detail="Document page not found.")
 
-    selected, selected_type, context, object_meta = _resolve_selection(
+    selected, selected_type, context, object_meta, hierarchy = _resolve_selection(
         page, request.x, request.y, request.mode
     )
 
@@ -207,6 +271,8 @@ def get_context(request: ContextRequest):
             "context": [],
             "relations": [],
             "object_meta": None,
+            "hierarchy": None,
+            "activity": None,
         }
 
     relations = []
@@ -220,13 +286,17 @@ def get_context(request: ContextRequest):
                 }
             )
 
+    selected_text = selected.get("text") or selected.get("label")
+
     return {
-        "selected_text": selected.get("text") or selected.get("label"),
+        "selected_text": selected_text,
         "selected_type": selected_type,
         "bbox": selected["bbox"],
         "context": context,
         "relations": relations,
         "object_meta": object_meta,
+        "hierarchy": hierarchy,
+        "activity": None,
     }
 
 
@@ -237,7 +307,7 @@ def explain_context(request: ContextRequest):
     if page is None:
         raise HTTPException(status_code=404, detail="Document page not found.")
 
-    selected, selected_type, context, object_meta = _resolve_selection(
+    selected, selected_type, context, object_meta, hierarchy = _resolve_selection(
         page, request.x, request.y, request.mode
     )
 
@@ -248,9 +318,31 @@ def explain_context(request: ContextRequest):
         )
 
     selected_text = selected.get("text") or selected.get("label")
+    activity = None
+    if hierarchy is not None:
+        activity = decide_activity(
+            request.document_id,
+            selected_text,
+            hierarchy,
+            hierarchy.get("links"),
+            record=True,
+        )
 
     try:
-        if request.mode == "rhyme_kids":
+        if selected_type == "object" and not (object_meta or {}).get("relation_hint") and page.get("path"):
+            tap = selected.get("tap") or (request.x, request.y)
+            verse = " ".join(
+                item.get("text", "") for item in (page.get("results") or []) if item.get("text")
+            )
+            explanation = generate_picture_explanation(
+                page["path"],
+                int(tap[0]),
+                int(tap[1]),
+                page.get("width") or 1,
+                page.get("height") or 1,
+                verse[:1200],
+            )
+        elif request.mode == "rhyme_kids":
             explanation = generate_rhyme_kids_explanation(
                 selected_text=selected_text,
                 selected_type=selected_type,
@@ -258,6 +350,7 @@ def explain_context(request: ContextRequest):
                 rhyme_title=page.get("rhyme_title"),
                 rhyme_text=page.get("rhyme_text"),
                 object_meta=object_meta,
+                activity=activity,
             )
         else:
             explanation = generate_explanation(
@@ -272,6 +365,7 @@ def explain_context(request: ContextRequest):
                 selected_type=selected_type,
                 object_meta=object_meta,
                 rhyme_title=page.get("rhyme_title"),
+                activity=activity,
             )
         else:
             explanation = fallback_text_explanation(selected_text, context)
@@ -281,4 +375,6 @@ def explain_context(request: ContextRequest):
         "selected_type": selected_type,
         "context": context,
         "explanation": explanation,
+        "hierarchy": hierarchy,
+        "activity": activity,
     }

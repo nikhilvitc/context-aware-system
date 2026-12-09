@@ -1,0 +1,2559 @@
+{
+  "rhymes": [
+    {
+      "title": "Baa Baa Black Sheep",
+      "pages": 5,
+      "tokens_per_page": 15.0,
+      "lines": 4,
+      "qa": 100,
+      "objects": [
+        {
+          "label": "sheep",
+          "category": "animal",
+          "hint": "has wool"
+        },
+        {
+          "label": "bag",
+          "category": "object",
+          "hint": "holds wool"
+        }
+      ]
+    },
+    {
+      "title": "Five Little Monkeys",
+      "pages": 5,
+      "tokens_per_page": 29.0,
+      "lines": 4,
+      "qa": 125,
+      "objects": [
+        {
+          "label": "monkey",
+          "category": "animal",
+          "hint": "on bed"
+        },
+        {
+          "label": "bed",
+          "category": "object",
+          "hint": "under monkey"
+        },
+        {
+          "label": "tree",
+          "category": "place",
+          "hint": "near monkey"
+        }
+      ]
+    },
+    {
+      "title": "Hey Diddle Diddle",
+      "pages": 5,
+      "tokens_per_page": 30.0,
+      "lines": 5,
+      "qa": 175,
+      "objects": [
+        {
+          "label": "cat",
+          "category": "animal",
+          "hint": "with fiddle"
+        },
+        {
+          "label": "cow",
+          "category": "animal",
+          "hint": "over moon"
+        },
+        {
+          "label": "moon",
+          "category": "sky",
+          "hint": "under cow"
+        },
+        {
+          "label": "dog",
+          "category": "animal",
+          "hint": "laughing"
+        },
+        {
+          "label": "dish",
+          "category": "object",
+          "hint": "with spoon"
+        }
+      ]
+    },
+    {
+      "title": "Hickory Dickory Dock",
+      "pages": 5,
+      "tokens_per_page": 20.0,
+      "lines": 5,
+      "qa": 100,
+      "objects": [
+        {
+          "label": "mouse",
+          "category": "animal",
+          "hint": "on clock"
+        },
+        {
+          "label": "clock",
+          "category": "object",
+          "hint": "under mouse"
+        }
+      ]
+    },
+    {
+      "title": "Humpty Dumpty",
+      "pages": 5,
+      "tokens_per_page": 26.0,
+      "lines": 4,
+      "qa": 100,
+      "objects": [
+        {
+          "label": "egg",
+          "category": "character",
+          "hint": "on wall"
+        },
+        {
+          "label": "wall",
+          "category": "place",
+          "hint": "under egg"
+        }
+      ]
+    },
+    {
+      "title": "Itsy Bitsy Spider",
+      "pages": 5,
+      "tokens_per_page": 17.0,
+      "lines": 4,
+      "qa": 125,
+      "objects": [
+        {
+          "label": "spider",
+          "category": "animal",
+          "hint": "on waterspout"
+        },
+        {
+          "label": "waterspout",
+          "category": "place",
+          "hint": "under spider"
+        },
+        {
+          "label": "rain",
+          "category": "weather",
+          "hint": "falls down"
+        }
+      ]
+    },
+    {
+      "title": "Jack and Jill",
+      "pages": 5,
+      "tokens_per_page": 25.0,
+      "lines": 4,
+      "qa": 140,
+      "objects": [
+        {
+          "label": "boy",
+          "category": "character",
+          "hint": "on hill"
+        },
+        {
+          "label": "girl",
+          "category": "character",
+          "hint": "on hill"
+        },
+        {
+          "label": "pail",
+          "category": "object",
+          "hint": "with water"
+        },
+        {
+          "label": "hill",
+          "category": "place",
+          "hint": null
+        }
+      ]
+    },
+    {
+      "title": "Little Miss Muffet",
+      "pages": 5,
+      "tokens_per_page": 26.0,
+      "lines": 5,
+      "qa": 125,
+      "objects": [
+        {
+          "label": "girl",
+          "category": "character",
+          "hint": "on tuffet"
+        },
+        {
+          "label": "spider",
+          "category": "animal",
+          "hint": "beside girl"
+        },
+        {
+          "label": "bowl",
+          "category": "object",
+          "hint": "with food"
+        }
+      ]
+    },
+    {
+      "title": "Mary Had a Little Lamb",
+      "pages": 5,
+      "tokens_per_page": 22.0,
+      "lines": 4,
+      "qa": 100,
+      "objects": [
+        {
+          "label": "girl",
+          "category": "character",
+          "hint": "with lamb"
+        },
+        {
+          "label": "lamb",
+          "category": "animal",
+          "hint": "follows girl"
+        }
+      ]
+    },
+    {
+      "title": "Old MacDonald Had a Farm",
+      "pages": 5,
+      "tokens_per_page": 15.0,
+      "lines": 4,
+      "qa": 115,
+      "objects": [
+        {
+          "label": "farmer",
+          "category": "character",
+          "hint": "on farm"
+        },
+        {
+          "label": "cow",
+          "category": "animal",
+          "hint": "on farm"
+        },
+        {
+          "label": "farm",
+          "category": "place",
+          "hint": null
+        }
+      ]
+    },
+    {
+      "title": "Row Row Row Your Boat",
+      "pages": 5,
+      "tokens_per_page": 18.0,
+      "lines": 4,
+      "qa": 100,
+      "objects": [
+        {
+          "label": "boat",
+          "category": "object",
+          "hint": "on stream"
+        },
+        {
+          "label": "stream",
+          "category": "place",
+          "hint": "under boat"
+        }
+      ]
+    },
+    {
+      "title": "Twinkle Twinkle Little Star",
+      "pages": 5,
+      "tokens_per_page": 22.0,
+      "lines": 4,
+      "qa": 100,
+      "objects": [
+        {
+          "label": "star",
+          "category": "sky",
+          "hint": "above world"
+        },
+        {
+          "label": "sky",
+          "category": "place",
+          "hint": "contains star"
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "template": "Is the <label> an animal, a place, a person, or an object?",
+      "type": "object",
+      "n": 20,
+      "none": 38.33333333333333,
+      "full": 46.66666666666667,
+      "lookup": 100.0
+    },
+    {
+      "template": "What animal or thing is shown first in the picture?",
+      "type": "object",
+      "n": 6,
+      "none": 100.0,
+      "full": 100.0,
+      "lookup": 0.0
+    },
+    {
+      "template": "What is drawn as object N in the picture?",
+      "type": "object",
+      "n": 12,
+      "none": 55.55555555555555,
+      "full": 61.111111111111114,
+      "lookup": 0.0
+    },
+    {
+      "template": "Which picture label is '<label>'?",
+      "type": "object",
+      "n": 18,
+      "none": 53.7037037037037,
+      "full": 46.2962962962963,
+      "lookup": 100.0
+    },
+    {
+      "template": "How is the <label> related in the picture?",
+      "type": "relation",
+      "n": 14,
+      "none": 69.04761904761905,
+      "full": 59.52380952380952,
+      "lookup": 85.71428571428571
+    },
+    {
+      "template": "Where is the <label> in the rhyme picture?",
+      "type": "relation",
+      "n": 17,
+      "none": 54.90196078431372,
+      "full": 56.86274509803922,
+      "lookup": 82.3529411764706
+    },
+    {
+      "template": "Name this nursery rhyme.",
+      "type": "text",
+      "n": 6,
+      "none": 100.0,
+      "full": 100.0,
+      "lookup": 0.0
+    },
+    {
+      "template": "What is the first word of the rhyme?",
+      "type": "text",
+      "n": 8,
+      "none": 100.0,
+      "full": 95.83333333333334,
+      "lookup": 0.0
+    },
+    {
+      "template": "What is the first word of the second line?",
+      "type": "text",
+      "n": 2,
+      "none": 100.0,
+      "full": 83.33333333333333,
+      "lookup": 0.0
+    },
+    {
+      "template": "What is the name of the poem on this page?",
+      "type": "text",
+      "n": 10,
+      "none": 100.0,
+      "full": 100.0,
+      "lookup": 0.0
+    },
+    {
+      "template": "What is the title of this rhyme?",
+      "type": "text",
+      "n": 8,
+      "none": 100.0,
+      "full": 100.0,
+      "lookup": 0.0
+    },
+    {
+      "template": "What rhyme are we reading?",
+      "type": "text",
+      "n": 3,
+      "none": 100.0,
+      "full": 100.0,
+      "lookup": 0.0
+    },
+    {
+      "template": "What word starts the first line?",
+      "type": "text",
+      "n": 5,
+      "none": 100.0,
+      "full": 86.66666666666666,
+      "lookup": 0.0
+    },
+    {
+      "template": "Which nursery rhyme is this page from?",
+      "type": "text",
+      "n": 5,
+      "none": 100.0,
+      "full": 100.0,
+      "lookup": 0.0
+    },
+    {
+      "template": "Which word begins the rhyme?",
+      "type": "text",
+      "n": 7,
+      "none": 100.0,
+      "full": 100.0,
+      "lookup": 0.0
+    }
+  ],
+  "samples": [
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "What is the title of this rhyme?",
+      "answer": "Old MacDonald Had a Farm",
+      "type": "text",
+      "none": "old macdonald had a farm",
+      "full": "old macdonald had a farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "question": "Name this nursery rhyme.",
+      "answer": "Row Row Row Your Boat",
+      "type": "text",
+      "none": "row row row your boat",
+      "full": "row row row your boat",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "Which nursery rhyme is this page from?",
+      "answer": "Little Miss Muffet",
+      "type": "text",
+      "none": "little miss muffet",
+      "full": "little miss muffet",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Little",
+      "type": "text",
+      "none": "little",
+      "full": "little",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Which nursery rhyme is this page from?",
+      "answer": "Old MacDonald Had a Farm",
+      "type": "text",
+      "none": "old macdonald had a farm",
+      "full": "old macdonald had a farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Hickory",
+      "type": "text",
+      "none": "hickory",
+      "full": "hickory",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Name this nursery rhyme.",
+      "answer": "Jack and Jill",
+      "type": "text",
+      "none": "jack and jill",
+      "full": "jack and jill",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Baa Baa Black Sheep",
+      "type": "text",
+      "none": "baa baa black sheep",
+      "full": "baa baa black sheep",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Humpty Dumpty",
+      "type": "text",
+      "none": "humpty dumpty",
+      "full": "humpty dumpty",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Row Row Row Your Boat",
+      "type": "text",
+      "none": "row row row your boat",
+      "full": "row row row your boat",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "What is the title of this rhyme?",
+      "answer": "Five Little Monkeys",
+      "type": "text",
+      "none": "five little monkeys",
+      "full": "five little monkeys",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Jack and Jill",
+      "type": "text",
+      "none": "jack and jill",
+      "full": "jack and jill",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "Which nursery rhyme is this page from?",
+      "answer": "Itsy Bitsy Spider",
+      "type": "text",
+      "none": "itsy bitsy spider",
+      "full": "itsy bitsy spider",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Mary Had a Little Lamb",
+      "type": "text",
+      "none": "mary had a little lamb",
+      "full": "mary had a little lamb",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Baa Baa Black Sheep",
+      "type": "text",
+      "none": "baa baa black sheep",
+      "full": "baa baa black sheep",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "What is the first word of the second line?",
+      "answer": "E-I-E-I-O",
+      "type": "text",
+      "none": "e-i-e-i-o",
+      "full": "e-i-e-i-o",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "What is the title of this rhyme?",
+      "answer": "Hickory Dickory Dock",
+      "type": "text",
+      "none": "hickory dickory dock",
+      "full": "hickory dickory dock",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Name this nursery rhyme.",
+      "answer": "Jack and Jill",
+      "type": "text",
+      "none": "jack and jill",
+      "full": "jack and jill",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "Which word begins the rhyme?",
+      "answer": "Hickory",
+      "type": "text",
+      "none": "hickory",
+      "full": "hickory",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Which nursery rhyme is this page from?",
+      "answer": "Old MacDonald Had a Farm",
+      "type": "text",
+      "none": "old macdonald had a farm",
+      "full": "old macdonald had a farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Name this nursery rhyme.",
+      "answer": "Humpty Dumpty",
+      "type": "text",
+      "none": "humpty dumpty",
+      "full": "humpty dumpty",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Five Little Monkeys",
+      "type": "text",
+      "none": "five little monkeys",
+      "full": "five little monkeys",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Which word begins the rhyme?",
+      "answer": "Humpty",
+      "type": "text",
+      "none": "humpty",
+      "full": "humpty",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "What rhyme are we reading?",
+      "answer": "Five Little Monkeys",
+      "type": "text",
+      "none": "five little monkeys",
+      "full": "five little monkeys",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "What word starts the first line?",
+      "answer": "Five",
+      "type": "text",
+      "none": "five",
+      "full": "five",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "What rhyme are we reading?",
+      "answer": "Little Miss Muffet",
+      "type": "text",
+      "none": "little miss muffet",
+      "full": "little miss muffet",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Humpty Dumpty",
+      "type": "text",
+      "none": "humpty dumpty",
+      "full": "humpty dumpty",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Hickory",
+      "type": "text",
+      "none": "hickory",
+      "full": "hickory",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Twinkle",
+      "type": "text",
+      "none": "twinkle",
+      "full": "twinkle",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Little",
+      "type": "text",
+      "none": "little",
+      "full": "little",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "What is the title of this rhyme?",
+      "answer": "Twinkle Twinkle Little Star",
+      "type": "text",
+      "none": "twinkle twinkle little star",
+      "full": "twinkle twinkle little star",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "Which nursery rhyme is this page from?",
+      "answer": "Hickory Dickory Dock",
+      "type": "text",
+      "none": "hickory dickory dock",
+      "full": "hickory dickory dock",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Baa",
+      "type": "text",
+      "none": "baa",
+      "full": "baa",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Which word begins the rhyme?",
+      "answer": "Jack",
+      "type": "text",
+      "none": "jack",
+      "full": "jack",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "question": "What is the title of this rhyme?",
+      "answer": "Row Row Row Your Boat",
+      "type": "text",
+      "none": "row row row your boat",
+      "full": "row row row your boat",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "What is the title of this rhyme?",
+      "answer": "Itsy Bitsy Spider",
+      "type": "text",
+      "none": "itsy bitsy spider",
+      "full": "itsy bitsy spider",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Old",
+      "type": "text",
+      "none": "old",
+      "full": "old",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Which word begins the rhyme?",
+      "answer": "Humpty",
+      "type": "text",
+      "none": "humpty",
+      "full": "humpty",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "What is the title of this rhyme?",
+      "answer": "Baa Baa Black Sheep",
+      "type": "text",
+      "none": "baa baa black sheep",
+      "full": "baa baa black sheep",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Twinkle Twinkle Little Star",
+      "type": "text",
+      "none": "twinkle twinkle little star",
+      "full": "twinkle twinkle little star",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "What is the name of the poem on this page?",
+      "answer": "Itsy Bitsy Spider",
+      "type": "text",
+      "none": "itsy bitsy spider",
+      "full": "itsy bitsy spider",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "What word starts the first line?",
+      "answer": "Humpty",
+      "type": "text",
+      "none": "humpty",
+      "full": "humpty",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Which word begins the rhyme?",
+      "answer": "Hey",
+      "type": "text",
+      "none": "hey",
+      "full": "hey",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "Name this nursery rhyme.",
+      "answer": "Baa Baa Black Sheep",
+      "type": "text",
+      "none": "baa baa black sheep",
+      "full": "baa baa black sheep",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "Which word begins the rhyme?",
+      "answer": "Baa",
+      "type": "text",
+      "none": "baa",
+      "full": "baa",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "What is the title of this rhyme?",
+      "answer": "Old MacDonald Had a Farm",
+      "type": "text",
+      "none": "old macdonald had a farm",
+      "full": "old macdonald had a farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "What is the first word of the second line?",
+      "answer": "One",
+      "type": "text",
+      "none": "one",
+      "full": "one",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Which word begins the rhyme?",
+      "answer": "Hey",
+      "type": "text",
+      "none": "hey",
+      "full": "hey",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "What word starts the first line?",
+      "answer": "Hickory",
+      "type": "text",
+      "none": "hickory",
+      "full": "hickory",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "Name this nursery rhyme.",
+      "answer": "Itsy Bitsy Spider",
+      "type": "text",
+      "none": "itsy bitsy spider",
+      "full": "itsy bitsy spider",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "What word starts the first line?",
+      "answer": "The",
+      "type": "text",
+      "none": "the",
+      "full": "the",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "What rhyme are we reading?",
+      "answer": "Jack and Jill",
+      "type": "text",
+      "none": "jack and jill",
+      "full": "jack and jill",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "What word starts the first line?",
+      "answer": "Baa",
+      "type": "text",
+      "none": "baa",
+      "full": "baa",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "What is the first word of the rhyme?",
+      "answer": "Hey",
+      "type": "text",
+      "none": "hey",
+      "full": "hey",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "question": "Is the stream an animal, a place, a person, or an object?",
+      "answer": "place",
+      "type": "object",
+      "none": "place",
+      "full": "place",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "Which picture label is 'lamb'?",
+      "answer": "lamb",
+      "type": "object",
+      "none": "lamb",
+      "full": "girl",
+      "none_ok": true,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Is the cow an animal, a place, a person, or an object?",
+      "answer": "animal",
+      "type": "object",
+      "none": "animal",
+      "full": "animal",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Is the dog an animal, a place, a person, or an object?",
+      "answer": "animal",
+      "type": "object",
+      "none": "animal",
+      "full": "animal",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "What is drawn as object 2 in the picture?",
+      "answer": "wall",
+      "type": "object",
+      "none": "egg",
+      "full": "wall",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "Is the bowl an animal, a place, a person, or an object?",
+      "answer": "object",
+      "type": "object",
+      "none": "animal",
+      "full": "person",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "What animal or thing is shown first in the picture?",
+      "answer": "monkey",
+      "type": "object",
+      "none": "monkey",
+      "full": "monkey",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Is the farm an animal, a place, a person, or an object?",
+      "answer": "place",
+      "type": "object",
+      "none": "animal",
+      "full": "place",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "Which picture label is 'spider'?",
+      "answer": "spider",
+      "type": "object",
+      "none": "girl",
+      "full": "bowl",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "Is the star an animal, a place, a person, or an object?",
+      "answer": "sky",
+      "type": "object",
+      "none": "sky",
+      "full": "sky",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "Which picture label is 'spider'?",
+      "answer": "spider",
+      "type": "object",
+      "none": "girl",
+      "full": "bowl",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Is the farmer an animal, a place, a person, or an object?",
+      "answer": "person",
+      "type": "object",
+      "none": "animal",
+      "full": "animal",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "Is the bag an animal, a place, a person, or an object?",
+      "answer": "object",
+      "type": "object",
+      "none": "animal",
+      "full": "object",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Is the cat an animal, a place, a person, or an object?",
+      "answer": "animal",
+      "type": "object",
+      "none": "animal",
+      "full": "animal",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "Which picture label is 'waterspout'?",
+      "answer": "waterspout",
+      "type": "object",
+      "none": "rain",
+      "full": "waterspout",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "Is the girl an animal, a place, a person, or an object?",
+      "answer": "person",
+      "type": "object",
+      "none": "animal",
+      "full": "animal",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "question": "What is drawn as object 1 in the picture?",
+      "answer": "boat",
+      "type": "object",
+      "none": "stream",
+      "full": "boat",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "What is drawn as object 2 in the picture?",
+      "answer": "spider",
+      "type": "object",
+      "none": "girl",
+      "full": "bowl",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "What animal or thing is shown first in the picture?",
+      "answer": "mouse",
+      "type": "object",
+      "none": "mouse",
+      "full": "mouse",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "What is drawn as object 2 in the picture?",
+      "answer": "lamb",
+      "type": "object",
+      "none": "lamb",
+      "full": "girl",
+      "none_ok": true,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Which picture label is 'farmer'?",
+      "answer": "farmer",
+      "type": "object",
+      "none": "farm",
+      "full": "farm",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "What animal or thing is shown first in the picture?",
+      "answer": "monkey",
+      "type": "object",
+      "none": "monkey",
+      "full": "monkey",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "question": "Which picture label is 'boat'?",
+      "answer": "boat",
+      "type": "object",
+      "none": "stream",
+      "full": "boat",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "Is the waterspout an animal, a place, a person, or an object?",
+      "answer": "place",
+      "type": "object",
+      "none": "animal",
+      "full": "weather",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "Is the monkey an animal, a place, a person, or an object?",
+      "answer": "animal",
+      "type": "object",
+      "none": "place",
+      "full": "place",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "Which picture label is 'bag'?",
+      "answer": "bag",
+      "type": "object",
+      "none": "bag",
+      "full": "bag",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Which picture label is 'cat'?",
+      "answer": "cat",
+      "type": "object",
+      "none": "dog",
+      "full": "moon",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "What is drawn as object 2 in the picture?",
+      "answer": "wall",
+      "type": "object",
+      "none": "egg",
+      "full": "wall",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Is the egg an animal, a place, a person, or an object?",
+      "answer": "person",
+      "type": "object",
+      "none": "place",
+      "full": "person",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "What is drawn as object 3 in the picture?",
+      "answer": "pail",
+      "type": "object",
+      "none": "boy",
+      "full": "pail",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "Is the waterspout an animal, a place, a person, or an object?",
+      "answer": "place",
+      "type": "object",
+      "none": "animal",
+      "full": "weather",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Which picture label is 'dog'?",
+      "answer": "dog",
+      "type": "object",
+      "none": "dog",
+      "full": "dog",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "What is drawn as object 3 in the picture?",
+      "answer": "pail",
+      "type": "object",
+      "none": "boy",
+      "full": "pail",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "What is drawn as object 1 in the picture?",
+      "answer": "star",
+      "type": "object",
+      "none": "star",
+      "full": "star",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Is the girl an animal, a place, a person, or an object?",
+      "answer": "person",
+      "type": "object",
+      "none": "place",
+      "full": "person",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Which picture label is 'cat'?",
+      "answer": "cat",
+      "type": "object",
+      "none": "dog",
+      "full": "moon",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "Which picture label is 'mouse'?",
+      "answer": "mouse",
+      "type": "object",
+      "none": "clock",
+      "full": "mouse",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "What animal or thing is shown first in the picture?",
+      "answer": "farmer",
+      "type": "object",
+      "none": "farmer",
+      "full": "farmer",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "What is drawn as object 2 in the picture?",
+      "answer": "sky",
+      "type": "object",
+      "none": "sky",
+      "full": "sky",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Which picture label is 'wall'?",
+      "answer": "wall",
+      "type": "object",
+      "none": "egg",
+      "full": "wall",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "What animal or thing is shown first in the picture?",
+      "answer": "star",
+      "type": "object",
+      "none": "star",
+      "full": "star",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Which picture label is 'farm'?",
+      "answer": "farm",
+      "type": "object",
+      "none": "farm",
+      "full": "farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Which picture label is 'farmer'?",
+      "answer": "farmer",
+      "type": "object",
+      "none": "farm",
+      "full": "farm",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Is the girl an animal, a place, a person, or an object?",
+      "answer": "person",
+      "type": "object",
+      "none": "place",
+      "full": "person",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Is the cow an animal, a place, a person, or an object?",
+      "answer": "animal",
+      "type": "object",
+      "none": "animal",
+      "full": "animal",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Which picture label is 'egg'?",
+      "answer": "egg",
+      "type": "object",
+      "none": "egg",
+      "full": "egg",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Is the pail an animal, a place, a person, or an object?",
+      "answer": "object",
+      "type": "object",
+      "none": "place",
+      "full": "person",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "What is drawn as object 1 in the picture?",
+      "answer": "boy",
+      "type": "object",
+      "none": "boy",
+      "full": "boy",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "What is drawn as object 1 in the picture?",
+      "answer": "sheep",
+      "type": "object",
+      "none": "bag",
+      "full": "sheep",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "Which picture label is 'girl'?",
+      "answer": "girl",
+      "type": "object",
+      "none": "girl",
+      "full": "girl",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Which picture label is 'hill'?",
+      "answer": "hill",
+      "type": "object",
+      "none": "boy",
+      "full": "boy",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "What animal or thing is shown first in the picture?",
+      "answer": "mouse",
+      "type": "object",
+      "none": "mouse",
+      "full": "mouse",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "Is the bowl an animal, a place, a person, or an object?",
+      "answer": "object",
+      "type": "object",
+      "none": "animal",
+      "full": "person",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "Is the girl an animal, a place, a person, or an object?",
+      "answer": "person",
+      "type": "object",
+      "none": "animal",
+      "full": "animal",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "question": "What is drawn as object 2 in the picture?",
+      "answer": "clock",
+      "type": "object",
+      "none": "clock",
+      "full": "clock",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Which picture label is 'dish'?",
+      "answer": "dish",
+      "type": "object",
+      "none": "dog",
+      "full": "moon",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "Where is the bowl in the rhyme picture?",
+      "answer": "with food",
+      "type": "relation",
+      "none": "beside girl",
+      "full": "beside girl",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Where is the dog in the rhyme picture?",
+      "answer": "laughing",
+      "type": "relation",
+      "none": "with spoon",
+      "full": "over moon",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Where is the farmer in the rhyme picture?",
+      "answer": "on farm",
+      "type": "relation",
+      "none": "on farm",
+      "full": "on farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "Where is the spider in the rhyme picture?",
+      "answer": "on waterspout",
+      "type": "relation",
+      "none": "on waterspout",
+      "full": "on waterspout",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "Where is the rain in the rhyme picture?",
+      "answer": "falls down",
+      "type": "relation",
+      "none": "falls down",
+      "full": "under spider",
+      "none_ok": true,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "question": "How is the sheep related in the picture?",
+      "answer": "has wool",
+      "type": "relation",
+      "none": "has wool",
+      "full": "has wool",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Where is the egg in the rhyme picture?",
+      "answer": "on wall",
+      "type": "relation",
+      "none": "under egg",
+      "full": "on wall",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "How is the farmer related in the picture?",
+      "answer": "on farm",
+      "type": "relation",
+      "none": "on farm",
+      "full": "on farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Where is the pail in the rhyme picture?",
+      "answer": "with water",
+      "type": "relation",
+      "none": "on hill",
+      "full": "with water",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "How is the sky related in the picture?",
+      "answer": "contains star",
+      "type": "relation",
+      "none": "contains star",
+      "full": "contains star",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "How is the spider related in the picture?",
+      "answer": "on waterspout",
+      "type": "relation",
+      "none": "on waterspout",
+      "full": "on waterspout",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "question": "How is the bed related in the picture?",
+      "answer": "under monkey",
+      "type": "relation",
+      "none": "under monkey",
+      "full": "on bed",
+      "none_ok": true,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "How is the dish related in the picture?",
+      "answer": "with spoon",
+      "type": "relation",
+      "none": "with spoon",
+      "full": "over moon",
+      "none_ok": true,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "question": "How is the star related in the picture?",
+      "answer": "above world",
+      "type": "relation",
+      "none": "contains star",
+      "full": "above world",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "How is the dog related in the picture?",
+      "answer": "laughing",
+      "type": "relation",
+      "none": "with spoon",
+      "full": "over moon",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "question": "Where is the girl in the rhyme picture?",
+      "answer": "on hill",
+      "type": "relation",
+      "none": "on hill",
+      "full": "with water",
+      "none_ok": true,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Where is the moon in the rhyme picture?",
+      "answer": "under cow",
+      "type": "relation",
+      "none": "with spoon",
+      "full": "over moon",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "question": "Where is the boat in the rhyme picture?",
+      "answer": "on stream",
+      "type": "relation",
+      "none": "on stream",
+      "full": "on stream",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "How is the lamb related in the picture?",
+      "answer": "follows girl",
+      "type": "relation",
+      "none": "follows girl",
+      "full": "follows girl",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "Where is the egg in the rhyme picture?",
+      "answer": "on wall",
+      "type": "relation",
+      "none": "under egg",
+      "full": "on wall",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "How is the lamb related in the picture?",
+      "answer": "follows girl",
+      "type": "relation",
+      "none": "follows girl",
+      "full": "follows girl",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "How is the girl related in the picture?",
+      "answer": "with lamb",
+      "type": "relation",
+      "none": "with lamb",
+      "full": "with lamb",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "question": "Where is the girl in the rhyme picture?",
+      "answer": "on tuffet",
+      "type": "relation",
+      "none": "on tuffet",
+      "full": "on tuffet",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "question": "How is the wall related in the picture?",
+      "answer": "under egg",
+      "type": "relation",
+      "none": "under egg",
+      "full": "under egg",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "Where is the cow in the rhyme picture?",
+      "answer": "on farm",
+      "type": "relation",
+      "none": "on farm",
+      "full": "on farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "question": "How is the waterspout related in the picture?",
+      "answer": "under spider",
+      "type": "relation",
+      "none": "falls down",
+      "full": "under spider",
+      "none_ok": false,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "question": "How is the farmer related in the picture?",
+      "answer": "on farm",
+      "type": "relation",
+      "none": "on farm",
+      "full": "on farm",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Where is the dish in the rhyme picture?",
+      "answer": "with spoon",
+      "type": "relation",
+      "none": "with spoon",
+      "full": "over moon",
+      "none_ok": true,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Where is the cat in the rhyme picture?",
+      "answer": "with fiddle",
+      "type": "relation",
+      "none": "with spoon",
+      "full": "over moon",
+      "none_ok": false,
+      "full_ok": false
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "question": "Where is the lamb in the rhyme picture?",
+      "answer": "follows girl",
+      "type": "relation",
+      "none": "follows girl",
+      "full": "follows girl",
+      "none_ok": true,
+      "full_ok": true
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "question": "Where is the dish in the rhyme picture?",
+      "answer": "with spoon",
+      "type": "relation",
+      "none": "with spoon",
+      "full": "over moon",
+      "none_ok": true,
+      "full_ok": false
+    }
+  ],
+  "histories": {
+    "none": {
+      "42": [
+        0.5071428571428571,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.6571428571428571,
+        0.7214285714285714
+      ],
+      "7": [
+        0.4857142857142857,
+        0.5428571428571428,
+        0.5357142857142857,
+        0.7071428571428572
+      ],
+      "123": [
+        0.5428571428571428,
+        0.5714285714285714,
+        0.6071428571428571,
+        0.6357142857142857,
+        0.7642857142857142
+      ]
+    },
+    "tss": {
+      "42": [
+        0.5285714285714286,
+        0.55,
+        0.6285714285714286,
+        0.7857142857142857
+      ],
+      "7": [
+        0.6071428571428571,
+        0.6,
+        0.6714285714285714,
+        0.7571428571428571
+      ],
+      "123": [
+        0.4928571428571429,
+        0.5785714285714286,
+        0.5928571428571429,
+        0.7214285714285714
+      ]
+    },
+    "scp": {
+      "42": [
+        0.45,
+        0.5571428571428572,
+        0.6,
+        0.6285714285714286,
+        0.6071428571428571,
+        0.7642857142857142
+      ],
+      "7": [
+        0.4928571428571429,
+        0.6,
+        0.6285714285714286,
+        0.6428571428571429,
+        0.6785714285714286,
+        0.6928571428571428,
+        0.8142857142857143
+      ],
+      "123": [
+        0.4642857142857143,
+        0.5642857142857143,
+        0.5785714285714286,
+        0.6071428571428571,
+        0.6714285714285714,
+        0.75
+      ]
+    },
+    "va": {
+      "42": [
+        0.5357142857142857,
+        0.5285714285714286,
+        0.55,
+        0.6785714285714286,
+        0.5642857142857143,
+        0.5928571428571429,
+        0.7928571428571428
+      ],
+      "7": [
+        0.5285714285714286,
+        0.5571428571428572,
+        0.6428571428571429,
+        0.7142857142857143
+      ],
+      "123": [
+        0.5285714285714286,
+        0.5571428571428572,
+        0.5642857142857143,
+        0.6785714285714286,
+        0.6714285714285714,
+        0.7214285714285714
+      ]
+    },
+    "tss_scp": {
+      "42": [
+        0.5285714285714286,
+        0.5714285714285714,
+        0.6857142857142857,
+        0.7357142857142858
+      ],
+      "7": [
+        0.5642857142857143,
+        0.6,
+        0.6928571428571428,
+        0.7357142857142858
+      ],
+      "123": [
+        0.5,
+        0.5928571428571429,
+        0.6428571428571429,
+        0.7285714285714285
+      ]
+    },
+    "full": {
+      "42": [
+        0.5,
+        0.6071428571428571,
+        0.6857142857142857,
+        0.7142857142857143
+      ],
+      "7": [
+        0.5285714285714286,
+        0.6071428571428571,
+        0.5785714285714286,
+        0.75
+      ],
+      "123": [
+        0.4785714285714286,
+        0.6,
+        0.7214285714285714
+      ]
+    }
+  },
+  "timing": {
+    "threads": 4,
+    "none": {
+      "epoch_s": 29.3068459170172,
+      "test_infer_s": 2.3003993750025984,
+      "per_question_ms": 16.31488918441559,
+      "params": 2281824
+    },
+    "full": {
+      "epoch_s": 37.268656957981875,
+      "test_infer_s": 3.009165875002509,
+      "per_question_ms": 21.341601950372404,
+      "params": 2282217
+    }
+  },
+  "latency": {
+    "context_kids_word": {
+      "n": 30,
+      "median_ms": 6.871145509649068,
+      "p95_ms": 8.629083982668817
+    },
+    "context_kids_picture": {
+      "n": 30,
+      "median_ms": 5.4869165032869205,
+      "p95_ms": 6.014749989844859
+    },
+    "explain_kids_offline": {
+      "n": 30,
+      "median_ms": 4.947374502080493,
+      "p95_ms": 6.007582996971905
+    },
+    "rhymes_list": {
+      "n": 30,
+      "median_ms": 0.7905414968263358,
+      "p95_ms": 1.5732909960206598
+    },
+    "upload_image_easyocr": {
+      "n": 3,
+      "median_ms": 4919.0448749868665,
+      "p95_ms": 4919.0448749868665
+    },
+    "context_document": {
+      "n": 30,
+      "median_ms": 0.696438000886701,
+      "p95_ms": 1.2193330039735883
+    },
+    "document_tap_result": {
+      "selected": "Humpty Dumpty sat on",
+      "context": [
+        "Humpty Dumpty sat on",
+        "Humpty Dumpty had",
+        "All the king's",
+        "put",
+        "egg",
+        "Couldn'tt"
+      ]
+    }
+  },
+  "rhyme_texts": [
+    {
+      "title": "Baa Baa Black Sheep",
+      "lines": [
+        "Baa, baa, black sheep,",
+        "Have you any wool?",
+        "Yes sir, yes sir,",
+        "Three bags full."
+      ]
+    },
+    {
+      "title": "Five Little Monkeys",
+      "lines": [
+        "Five little monkeys jumping on the bed,",
+        "One fell off and bumped his head.",
+        "Mama called the doctor and the doctor said,",
+        "No more monkeys jumping on the bed!"
+      ]
+    },
+    {
+      "title": "Hey Diddle Diddle",
+      "lines": [
+        "Hey diddle diddle,",
+        "The cat and the fiddle,",
+        "The cow jumped over the moon;",
+        "The little dog laughed to see such sport,",
+        "And the dish ran away with the spoon."
+      ]
+    },
+    {
+      "title": "Hickory Dickory Dock",
+      "lines": [
+        "Hickory dickory dock,",
+        "The mouse ran up the clock.",
+        "The clock struck one,",
+        "The mouse ran down,",
+        "Hickory dickory dock."
+      ]
+    },
+    {
+      "title": "Humpty Dumpty",
+      "lines": [
+        "Humpty Dumpty sat on a wall,",
+        "Humpty Dumpty had a great fall.",
+        "All the king's horses and all the king's men",
+        "Couldn't put Humpty together again."
+      ]
+    },
+    {
+      "title": "Itsy Bitsy Spider",
+      "lines": [
+        "The itsy bitsy spider",
+        "Climbed up the waterspout.",
+        "Down came the rain",
+        "And washed the spider out."
+      ]
+    },
+    {
+      "title": "Jack and Jill",
+      "lines": [
+        "Jack and Jill went up the hill",
+        "To fetch a pail of water.",
+        "Jack fell down and broke his crown,",
+        "And Jill came tumbling after."
+      ]
+    },
+    {
+      "title": "Little Miss Muffet",
+      "lines": [
+        "Little Miss Muffet sat on a tuffet,",
+        "Eating her curds and whey;",
+        "Along came a spider",
+        "Who sat down beside her",
+        "And frightened Miss Muffet away."
+      ]
+    },
+    {
+      "title": "Mary Had a Little Lamb",
+      "lines": [
+        "Mary had a little lamb,",
+        "Its fleece was white as snow;",
+        "And everywhere that Mary went,",
+        "The lamb was sure to go."
+      ]
+    },
+    {
+      "title": "Old MacDonald Had a Farm",
+      "lines": [
+        "Old MacDonald had a farm,",
+        "E-I-E-I-O.",
+        "And on that farm he had a cow,",
+        "E-I-E-I-O."
+      ]
+    },
+    {
+      "title": "Row Row Row Your Boat",
+      "lines": [
+        "Row, row, row your boat,",
+        "Gently down the stream.",
+        "Merrily, merrily, merrily, merrily,",
+        "Life is but a dream."
+      ]
+    },
+    {
+      "title": "Twinkle Twinkle Little Star",
+      "lines": [
+        "Twinkle, twinkle, little star,",
+        "How I wonder what you are!",
+        "Up above the world so high,",
+        "Like a diamond in the sky."
+      ]
+    }
+  ],
+  "full_scoring": {
+    "selected": "sheep",
+    "type": "text",
+    "rows": [
+      {
+        "text": "black",
+        "SCP": 0.9113,
+        "TSS": 0.9,
+        "VA": 0.9845,
+        "combined": 0.9256416918421234,
+        "line": 0
+      },
+      {
+        "text": "baa",
+        "SCP": 0.8383,
+        "TSS": 0.9,
+        "VA": 0.9998,
+        "combined": 0.9002656224403776,
+        "line": 0
+      },
+      {
+        "text": "Baa",
+        "SCP": 0.7711,
+        "TSS": 0.9,
+        "VA": 0.9988,
+        "combined": 0.8731434032597765,
+        "line": 0
+      },
+      {
+        "text": "wool",
+        "SCP": 0.9533,
+        "TSS": 0.35,
+        "VA": 0.9945,
+        "combined": 0.7524438381422299,
+        "line": 1
+      },
+      {
+        "text": "sheep",
+        "SCP": 0.7812,
+        "TSS": 0.85,
+        "VA": 0.515,
+        "combined": 0.7387340502034522,
+        "line": 0
+      },
+      {
+        "text": "sir",
+        "SCP": 0.8897,
+        "TSS": 0.35,
+        "VA": 0.9992,
+        "combined": 0.7281770455954529,
+        "line": 2
+      },
+      {
+        "text": "any",
+        "SCP": 0.8916,
+        "TSS": 0.35,
+        "VA": 0.9931,
+        "combined": 0.7274083186775313,
+        "line": 1
+      },
+      {
+        "text": "full",
+        "SCP": 0.8556,
+        "TSS": 0.35,
+        "VA": 0.9882,
+        "combined": 0.7118144084234393,
+        "line": 3
+      },
+      {
+        "text": "yes",
+        "SCP": 0.8475,
+        "TSS": 0.35,
+        "VA": 0.9938,
+        "combined": 0.7099569885061798,
+        "line": 2
+      },
+      {
+        "text": "you",
+        "SCP": 0.836,
+        "TSS": 0.35,
+        "VA": 0.9942,
+        "combined": 0.7054510540360609,
+        "line": 1
+      },
+      {
+        "text": "bags",
+        "SCP": 0.8105,
+        "TSS": 0.35,
+        "VA": 0.998,
+        "combined": 0.6962100631806416,
+        "line": 3
+      },
+      {
+        "text": "sir",
+        "SCP": 0.802,
+        "TSS": 0.35,
+        "VA": 0.9992,
+        "combined": 0.6930954399256638,
+        "line": 2
+      },
+      {
+        "text": "Have",
+        "SCP": 0.7712,
+        "TSS": 0.35,
+        "VA": 0.9897,
+        "combined": 0.678386380904237,
+        "line": 1
+      },
+      {
+        "text": "Yes",
+        "SCP": 0.7518,
+        "TSS": 0.35,
+        "VA": 0.9957,
+        "combined": 0.6721497630113384,
+        "line": 2
+      },
+      {
+        "text": "Three",
+        "SCP": 0.7469,
+        "TSS": 0.35,
+        "VA": 0.9943,
+        "combined": 0.6698508710517714,
+        "line": 3
+      },
+      {
+        "text": "bag",
+        "SCP": 0.7952,
+        "TSS": 0.35,
+        "VA": 0.4986,
+        "combined": 0.5652487851691866,
+        "line": null
+      }
+    ]
+  },
+  "object_explanations": [
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "object": "sheep",
+      "category": "animal",
+      "hint": "has wool",
+      "text": "This is a sheep. It is an animal. In Baa Baa Black Sheep, you can see it has wool. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Baa Baa Black Sheep",
+      "object": "bag",
+      "category": "object",
+      "hint": "holds wool",
+      "text": "This is a bag. It is a thing. In Baa Baa Black Sheep, you can see it holds wool. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "object": "monkey",
+      "category": "animal",
+      "hint": "on bed",
+      "text": "This is a monkey. It is an animal. In Five Little Monkeys, you can see it on bed. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "object": "bed",
+      "category": "object",
+      "hint": "under monkey",
+      "text": "This is a bed. It is a thing. In Five Little Monkeys, you can see it under monkey. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Five Little Monkeys",
+      "object": "tree",
+      "category": "place",
+      "hint": "near monkey",
+      "text": "This is a tree. It is a place. In Five Little Monkeys, you can see it near monkey. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "object": "cat",
+      "category": "animal",
+      "hint": "with fiddle",
+      "text": "This is a cat. It is an animal. In Hey Diddle Diddle, you can see it with fiddle. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "object": "cow",
+      "category": "animal",
+      "hint": "over moon",
+      "text": "This is a cow. It is an animal. In Hey Diddle Diddle, you can see it over moon. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "object": "moon",
+      "category": "sky",
+      "hint": "under cow",
+      "text": "This is a moon. It is something in the sky. In Hey Diddle Diddle, you can see it under cow. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "object": "dog",
+      "category": "animal",
+      "hint": "laughing",
+      "text": "This is a dog. It is an animal. In Hey Diddle Diddle, you can see it laughing. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Hey Diddle Diddle",
+      "object": "dish",
+      "category": "object",
+      "hint": "with spoon",
+      "text": "This is a dish. It is a thing. In Hey Diddle Diddle, you can see it with spoon. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "object": "mouse",
+      "category": "animal",
+      "hint": "on clock",
+      "text": "This is a mouse. It is an animal. In Hickory Dickory Dock, you can see it on clock. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Hickory Dickory Dock",
+      "object": "clock",
+      "category": "object",
+      "hint": "under mouse",
+      "text": "This is a clock. It is a thing. In Hickory Dickory Dock, you can see it under mouse. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "object": "egg",
+      "category": "character",
+      "hint": "on wall",
+      "text": "This is a egg. It is a character in the rhyme. In Humpty Dumpty, you can see it on wall. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Humpty Dumpty",
+      "object": "wall",
+      "category": "place",
+      "hint": "under egg",
+      "text": "This is a wall. It is a place. In Humpty Dumpty, you can see it under egg. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "object": "spider",
+      "category": "animal",
+      "hint": "on waterspout",
+      "text": "This is a spider. It is an animal. In Itsy Bitsy Spider, you can see it on waterspout. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "object": "waterspout",
+      "category": "place",
+      "hint": "under spider",
+      "text": "This is a waterspout. It is a place. In Itsy Bitsy Spider, you can see it under spider. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Itsy Bitsy Spider",
+      "object": "rain",
+      "category": "weather",
+      "hint": "falls down",
+      "text": "This is a rain. It is weather. In Itsy Bitsy Spider, you can see it falls down. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "object": "boy",
+      "category": "character",
+      "hint": "on hill",
+      "text": "This is a boy. It is a character in the rhyme. In Jack and Jill, you can see it on hill. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "object": "girl",
+      "category": "character",
+      "hint": "on hill",
+      "text": "This is a girl. It is a character in the rhyme. In Jack and Jill, you can see it on hill. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "object": "pail",
+      "category": "object",
+      "hint": "with water",
+      "text": "This is a pail. It is a thing. In Jack and Jill, you can see it with water. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Jack and Jill",
+      "object": "hill",
+      "category": "place",
+      "hint": null,
+      "text": "This is a hill. It is a place. In Jack and Jill, you can see it in the picture. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "object": "girl",
+      "category": "character",
+      "hint": "on tuffet",
+      "text": "This is a girl. It is a character in the rhyme. In Little Miss Muffet, you can see it on tuffet. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "object": "spider",
+      "category": "animal",
+      "hint": "beside girl",
+      "text": "This is a spider. It is an animal. In Little Miss Muffet, you can see it beside girl. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Little Miss Muffet",
+      "object": "bowl",
+      "category": "object",
+      "hint": "with food",
+      "text": "This is a bowl. It is a thing. In Little Miss Muffet, you can see it with food. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "object": "girl",
+      "category": "character",
+      "hint": "with lamb",
+      "text": "This is a girl. It is a character in the rhyme. In Mary Had a Little Lamb, you can see it with lamb. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Mary Had a Little Lamb",
+      "object": "lamb",
+      "category": "animal",
+      "hint": "follows girl",
+      "text": "This is a lamb. It is an animal. In Mary Had a Little Lamb, you can see it follows girl. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "object": "farmer",
+      "category": "character",
+      "hint": "on farm",
+      "text": "This is a farmer. It is a character in the rhyme. In Old MacDonald Had a Farm, you can see it on farm. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "object": "cow",
+      "category": "animal",
+      "hint": "on farm",
+      "text": "This is a cow. It is an animal. In Old MacDonald Had a Farm, you can see it on farm. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Old MacDonald Had a Farm",
+      "object": "farm",
+      "category": "place",
+      "hint": null,
+      "text": "This is a farm. It is a place. In Old MacDonald Had a Farm, you can see it in the picture. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "object": "boat",
+      "category": "object",
+      "hint": "on stream",
+      "text": "This is a boat. It is a thing. In Row Row Row Your Boat, you can see it on stream. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Row Row Row Your Boat",
+      "object": "stream",
+      "category": "place",
+      "hint": "under boat",
+      "text": "This is a stream. It is a place. In Row Row Row Your Boat, you can see it under boat. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "object": "star",
+      "category": "sky",
+      "hint": "above world",
+      "text": "This is a star. It is something in the sky. In Twinkle Twinkle Little Star, you can see it above world. Tap words in the rhyme to learn what they mean!"
+    },
+    {
+      "rhyme": "Twinkle Twinkle Little Star",
+      "object": "sky",
+      "category": "place",
+      "hint": "contains star",
+      "text": "This is a sky. It is a place. In Twinkle Twinkle Little Star, you can see it contains star. Tap words in the rhyme to learn what they mean!"
+    }
+  ],
+  "word_explanation_example": "In Baa Baa Black Sheep, the word \"wool\" is part of the rhyme. Say it out loud and look at the picture to understand the story.",
+  "per_rhyme": [
+    {
+      "title": "Baa Baa Black Sheep",
+      "n": 11,
+      "none": 81.81818181818181,
+      "full": 78.78787878787878
+    },
+    {
+      "title": "Five Little Monkeys",
+      "n": 9,
+      "none": 85.18518518518519,
+      "full": 77.77777777777777
+    },
+    {
+      "title": "Hey Diddle Diddle",
+      "n": 17,
+      "none": 54.90196078431372,
+      "full": 41.1764705882353
+    },
+    {
+      "title": "Hickory Dickory Dock",
+      "n": 10,
+      "none": 93.33333333333333,
+      "full": 93.33333333333333
+    },
+    {
+      "title": "Humpty Dumpty",
+      "n": 14,
+      "none": 71.42857142857143,
+      "full": 83.33333333333333
+    },
+    {
+      "title": "Itsy Bitsy Spider",
+      "n": 12,
+      "none": 69.44444444444444,
+      "full": 69.44444444444444
+    },
+    {
+      "title": "Jack and Jill",
+      "n": 14,
+      "none": 66.66666666666667,
+      "full": 71.42857142857143
+    },
+    {
+      "title": "Little Miss Muffet",
+      "n": 11,
+      "none": 57.57575757575758,
+      "full": 54.54545454545455
+    },
+    {
+      "title": "Mary Had a Little Lamb",
+      "n": 10,
+      "none": 80.0,
+      "full": 63.333333333333336
+    },
+    {
+      "title": "Old MacDonald Had a Farm",
+      "n": 17,
+      "none": 80.3921568627451,
+      "full": 82.3529411764706
+    },
+    {
+      "title": "Row Row Row Your Boat",
+      "n": 7,
+      "none": 71.42857142857143,
+      "full": 80.95238095238095
+    },
+    {
+      "title": "Twinkle Twinkle Little Star",
+      "n": 9,
+      "none": 77.77777777777777,
+      "full": 85.18518518518519
+    }
+  ]
+}

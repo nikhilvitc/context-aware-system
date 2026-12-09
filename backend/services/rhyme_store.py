@@ -21,7 +21,7 @@ class RhymeStore:
         return self.db_path.exists()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path))
+        conn = sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True)
         conn.row_factory = sqlite3.Row
         return conn
 
@@ -141,5 +141,7 @@ class RhymeStore:
             "doc_type": "image",
             "mode": "rhyme_kids",
             "rhyme_id": rhyme_id,
+            "rhyme_title": rhyme["title"],
+            "rhyme_text": rhyme["full_text"],
             "pages": pages,
         }

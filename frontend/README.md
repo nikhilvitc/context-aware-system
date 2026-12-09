@@ -14,7 +14,7 @@ React + Vite UI for the Tap2Explain backend.
 - Click a point on the page to select the nearest text token
   (`POST /api/context`), highlighting it plus its spatial neighbors and
   drawing the relation graph between them.
-- Fetches a Gemini-generated explanation for the selected token in its
+- Fetches an explanation for the selected token in its
   spatial context (`POST /api/explain`).
 
 `.docx`/Word documents aren't supported yet — they don't carry the visual

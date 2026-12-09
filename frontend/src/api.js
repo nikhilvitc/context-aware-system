@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const fromEnv = import.meta.env.VITE_API_BASE_URL;
+const local = !fromEnv || fromEnv.includes("127.0.0.1") || fromEnv.includes("localhost");
+const API_BASE = import.meta.env.PROD && local ? "" : fromEnv || "http://127.0.0.1:8000";
 
 async function parseErrorDetail(response) {
   try {

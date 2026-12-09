@@ -11,7 +11,7 @@ const STEPS = [
   },
   {
     title: "Explain",
-    body: "Gemini explains the selection using that resolved context.",
+    body: "The selection is explained from that resolved context.",
   },
 ];
 

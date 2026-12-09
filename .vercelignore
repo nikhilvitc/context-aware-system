@@ -1,0 +1,14 @@
+node_modules
+frontend/node_modules
+research/checkpoints
+**/*.pt
+**/*.pth
+/.env
+.venv
+venv
+backend/venv
+__pycache__
+mobile
+.EasyOCR
+.git
+*.log

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Compose picture-book style page images for each rhyme and register them in SQLite."""
+"""Compose picture-book pages: real public-domain art + rhyme text + tap targets."""
 
 from __future__ import annotations
 
 import argparse
 import colorsys
 import hashlib
+import json
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -21,10 +22,18 @@ from research.dataset.public_rhymes import PUBLIC_RHYMES
 PAGE_W = 768
 PAGE_H = 1024
 PAGES_DIR = ROOT / "data" / "pages"
+ASSETS_DIR = ROOT / "data" / "rhyme_assets"
+
+# Illustration band (below title bar)
+ILLUST_TOP = 78
+ILLUST_BOTTOM = 520
+TEXT_TOP = 540
 
 
 def _font(size: int) -> ImageFont.ImageFont:
     for name in (
+        "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Georgia.ttf",
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/Library/Fonts/Arial.ttf",
@@ -37,60 +46,91 @@ def _font(size: int) -> ImageFont.ImageFont:
     return ImageFont.load_default()
 
 
-def _palette(seed: str) -> tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]:
+def _palette(seed: str):
     digest = hashlib.md5(seed.encode()).hexdigest()
     hue = int(digest[:2], 16) / 255.0
-    bg = tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hue, 0.18, 0.96))
-    accent = tuple(int(c * 255) for c in colorsys.hsv_to_rgb((hue + 0.35) % 1.0, 0.55, 0.75))
-    ink = (40, 36, 48)
-    return bg, accent, ink  # type: ignore[return-value]
+    bg = tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hue, 0.12, 0.97))
+    accent = tuple(int(c * 255) for c in colorsys.hsv_to_rgb((hue + 0.35) % 1.0, 0.45, 0.7))
+    ink = (36, 32, 40)
+    return bg, accent, ink
 
 
-def _draw_illustration(
+def _find_asset(rhyme_id: str) -> Path | None:
+    base = rhyme_id.split("_v")[0]
+    for stem in (rhyme_id, base):
+        for ext in (".jpg", ".jpeg", ".png", ".webp"):
+            path = ASSETS_DIR / f"{stem}{ext}"
+            if path.exists() and path.stat().st_size > 2000:
+                return path
+    return None
+
+
+def _paste_illustration(
+    page: Image.Image,
+    asset: Path,
+    variant: int = 0,
+) -> None:
+    """Fit real art into the illustration band with a soft border."""
+    art = Image.open(asset).convert("RGB")
+    # Slight per-variant crop/brightness so multi-page variants differ
+    if variant:
+        enhancer = ImageEnhance.Color(art)
+        art = enhancer.enhance(1.0 + 0.04 * (variant % 3))
+        w, h = art.size
+        shift = (variant * 7) % 20
+        art = art.crop((shift, shift, w - shift, h - shift))
+
+    band_h = ILLUST_BOTTOM - ILLUST_TOP
+    band = Image.new("RGB", (PAGE_W - 48, band_h), (245, 245, 245))
+    fitted = ImageOps.contain(art, (band.width - 8, band.height - 8))
+    ox = (band.width - fitted.width) // 2
+    oy = (band.height - fitted.height) // 2
+    band.paste(fitted, (ox, oy))
+    page.paste(band, (24, ILLUST_TOP))
+    draw = ImageDraw.Draw(page)
+    draw.rectangle(
+        [24, ILLUST_TOP, 24 + band.width, ILLUST_TOP + band.height],
+        outline=(60, 60, 60),
+        width=2,
+    )
+
+
+def _fallback_illustration(
     draw: ImageDraw.ImageDraw,
     objects: list[dict],
     accent: tuple[int, int, int],
-) -> list[dict]:
-    """Draw simple geometric stand-ins for illustration objects; return bboxes."""
-    placed: list[dict] = []
-    region = (60, 90, PAGE_W - 60, 380)
+) -> None:
+    """Only used when no real asset exists."""
+    region = (40, ILLUST_TOP + 10, PAGE_W - 40, ILLUST_BOTTOM - 10)
+    draw.rectangle(list(region), fill=(255, 255, 255), outline=(80, 80, 80), width=2)
     n = max(1, len(objects))
     gap = (region[2] - region[0]) // n
-
     for i, obj in enumerate(objects):
         cx = region[0] + gap * i + gap // 2
         cy = (region[1] + region[3]) // 2
-        size = 70 + (i % 3) * 12
-        x1, y1, x2, y2 = cx - size, cy - size, cx + size, cy + size
-        label = obj["label"]
+        size = 56 + (i % 3) * 10
+        box = [cx - size, cy - size, cx + size, cy + size]
+        draw.rounded_rectangle(box, radius=18, fill=accent, outline=(40, 40, 40), width=2)
+        draw.text((cx - size + 6, cy + size - 24), obj["label"], fill=(20, 20, 20), font=_font(16))
 
-        if label in {"star", "moon"}:
-            draw.ellipse([x1, y1, x2, y2], fill=accent, outline=(30, 30, 30), width=3)
-        elif label in {"sheep", "lamb", "cow", "dog", "cat", "mouse", "monkey", "spider"}:
-            draw.rounded_rectangle(
-                [x1, y1, x2, y2],
-                radius=28,
-                fill=accent,
-                outline=(30, 30, 30),
-                width=3,
-            )
-        elif label in {"hill", "farm", "wall", "tree", "stream", "sky"}:
-            draw.polygon(
-                [(x1, y2), ((x1 + x2) // 2, y1), (x2, y2)],
-                fill=accent,
-                outline=(30, 30, 30),
-            )
-        else:
-            draw.rectangle([x1, y1, x2, y2], fill=accent, outline=(30, 30, 30), width=3)
 
-        draw.text((x1 + 8, y2 - 28), label, fill=(20, 20, 20), font=_font(18))
+def _object_hitboxes(objects: list[dict]) -> list[dict]:
+    """Divide illustration band into tap zones (L→R) over the real art."""
+    placed: list[dict] = []
+    left, right = 32, PAGE_W - 32
+    top, bottom = ILLUST_TOP + 12, ILLUST_BOTTOM - 12
+    n = max(1, len(objects))
+    width = (right - left) / n
+    for i, obj in enumerate(objects):
+        x1 = left + i * width + 4
+        x2 = left + (i + 1) * width - 4
         placed.append(
             {
-                "label": label,
+                "label": obj["label"],
                 "x1": float(x1),
-                "y1": float(y1),
+                "y1": float(top),
                 "x2": float(x2),
-                "y2": float(y2),
+                "y2": float(bottom),
                 "attributes": {"category": obj.get("category", "object")},
                 "relation_hint": obj.get("relation_hint"),
             }
@@ -103,18 +143,19 @@ def _layout_tokens(
     lines: list[str],
     ink: tuple[int, int, int],
 ) -> list[dict]:
-    """Draw rhyme lines and return word-level boxes (ground-truth OCR)."""
-    font = _font(34)
-    title_font = _font(28)
+    font = _font(30)
     tokens: list[dict] = []
-    y = 430
+    y = TEXT_TOP
     token_index = 0
-
     for line_index, line in enumerate(lines):
-        x = 70
-        words = line.split()
-        for word in words:
+        x = 48
+        for word in line.split():
             bbox = draw.textbbox((x, y), word, font=font)
+            # wrap if needed
+            if bbox[2] > PAGE_W - 40:
+                y += 48
+                x = 48
+                bbox = draw.textbbox((x, y), word, font=font)
             draw.text((x, y), word, fill=ink, font=font)
             tokens.append(
                 {
@@ -130,24 +171,30 @@ def _layout_tokens(
                 }
             )
             token_index += 1
-            x = bbox[2] + 16
-        y += 54
-
-    # Title strip color-coded for VA cues
-    draw.rectangle([0, 0, PAGE_W, 70], fill=(255, 248, 220))
+            x = bbox[2] + 14
+        y += 48
     return tokens
 
 
-def render_page(rhyme: dict, out_path: Path) -> tuple[list[dict], list[dict]]:
-    bg, accent, ink = _palette(rhyme["rhyme_id"])
+def render_page(rhyme: dict, out_path: Path, variant: int = 0) -> tuple[list[dict], list[dict]]:
+    base_id = rhyme["rhyme_id"].split("_v")[0]
+    bg, accent, ink = _palette(base_id)
     image = Image.new("RGB", (PAGE_W, PAGE_H), bg)
     draw = ImageDraw.Draw(image)
 
-    title_font = _font(40)
-    draw.rectangle([0, 0, PAGE_W, 70], fill=(255, 248, 220))
-    draw.text((40, 16), rhyme["title"], fill=ink, font=title_font)
+    # Title bar
+    draw.rectangle([0, 0, PAGE_W, 70], fill=(255, 250, 235))
+    draw.text((36, 14), rhyme["title"], fill=ink, font=_font(36))
 
-    objects = _draw_illustration(draw, rhyme["objects"], accent)
+    asset = _find_asset(base_id)
+    if asset:
+        _paste_illustration(image, asset, variant=variant)
+        draw = ImageDraw.Draw(image)  # refresh after paste
+    else:
+        _fallback_illustration(draw, rhyme["objects"], accent)
+
+    # Hitboxes only — UI draws dashed overlays; keep the plate clean
+    objects = _object_hitboxes(rhyme["objects"])
     tokens = _layout_tokens(draw, rhyme["lines"], ink)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -156,7 +203,6 @@ def render_page(rhyme: dict, out_path: Path) -> tuple[list[dict], list[dict]]:
 
 
 def assign_split(index: int, total: int) -> str:
-    # ~70/15/15 by rhyme order
     ratio = index / max(total, 1)
     if ratio < 0.70:
         return "train"
@@ -170,19 +216,20 @@ def build(db_path: Path = DEFAULT_DB, pages_dir: Path = PAGES_DIR) -> int:
     pages_dir.mkdir(parents=True, exist_ok=True)
     meta_cache: dict[str, dict] = {}
 
-    # Multiple visual variants per rhyme; QA-level split happens at export time.
-    variants_per_rhyme = 5
+    variants_per_rhyme = 3
     total_slots = len(PUBLIC_RHYMES) * variants_per_rhyme
     slot = 0
+    missing = []
     for rhyme in PUBLIC_RHYMES:
+        if not _find_asset(rhyme["rhyme_id"]):
+            missing.append(rhyme["rhyme_id"])
         for page_index in range(variants_per_rhyme):
             variant = dict(rhyme)
             variant["rhyme_id"] = f"{rhyme['rhyme_id']}_v{page_index}"
             page_id = f"{rhyme['rhyme_id']}_{page_index}"
             rel_path = f"pages/{page_id}.png"
             abs_path = pages_dir / f"{page_id}.png"
-            tokens, objects = render_page(variant, abs_path)
-            # Placeholder split on pages; export_splits.py reassigns by QA.
+            tokens, objects = render_page(variant, abs_path, variant=page_index)
             split = assign_split(slot, total_slots)
             insert_page(
                 conn,
@@ -199,13 +246,17 @@ def build(db_path: Path = DEFAULT_DB, pages_dir: Path = PAGES_DIR) -> int:
             slot += 1
 
     conn.commit()
-    # Stash layout GT beside images for annotate step
-    import json
-
-    cache_path = pages_dir / "_layout_gt.json"
-    cache_path.write_text(json.dumps(meta_cache, indent=2), encoding="utf-8")
+    (pages_dir / "_layout_gt.json").write_text(json.dumps(meta_cache, indent=2), encoding="utf-8")
     n = conn.execute("SELECT COUNT(*) AS n FROM pages").fetchone()["n"]
     conn.close()
+    if missing:
+        print(
+            "WARNING: no real art for:",
+            ", ".join(missing),
+            "(used placeholder shapes). Run: python research/dataset/fetch_illustrations.py",
+        )
+    else:
+        print("All rhymes use real illustration assets.")
     return int(n)
 
 

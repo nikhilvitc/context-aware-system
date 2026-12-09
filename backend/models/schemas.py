@@ -9,6 +9,10 @@ class OCRItem(BaseModel):
     line_index: Optional[int] = None
     relations: Optional[List[dict]] = None
     score: Optional[float] = None
+    relation_type: Optional[str] = None
+    relation_level: Optional[str] = None
+    related: Optional[bool] = None
+    phrase: Optional[str] = None
 
 
 class PageResult(BaseModel):
@@ -28,6 +32,8 @@ class DocumentResponse(BaseModel):
     pages: List[PageResult]
     mode: Optional[str] = None
     rhyme_id: Optional[str] = None
+    rhyme_title: Optional[str] = None
+    rhyme_text: Optional[str] = None
 
 
 class ContextRequest(BaseModel):
@@ -50,6 +56,8 @@ class ContextResponse(BaseModel):
     context: List[OCRItem]
     relations: List[dict] = Field(default_factory=list)
     object_meta: Optional[dict] = None
+    hierarchy: Optional[dict] = None
+    activity: Optional[dict] = None
 
 
 class ExplainResponse(BaseModel):
@@ -57,6 +65,8 @@ class ExplainResponse(BaseModel):
     selected_type: Literal["text", "object"] = "text"
     context: List[OCRItem]
     explanation: str
+    hierarchy: Optional[dict] = None
+    activity: Optional[dict] = None
 
 
 class RhymeSummary(BaseModel):

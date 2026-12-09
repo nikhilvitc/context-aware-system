@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Export RhymeTextVQA train/val/test JSONL from SQLite.
 
-Uses a stratified QA-level split (not rhyme-held-out) so the model can learn
-shared answer patterns and reach project-grade accuracy on this small domain.
+Every question from a rhyme stays in one split. Validation is one whole rhyme
+and test is two whole rhymes, so the model is scored on rhymes it has never
+read. A question-level split lets the model memorize a rhyme and then answer
+another question from the same page.
 """
 
 from __future__ import annotations
@@ -96,40 +98,31 @@ def _page_qas(conn, page) -> list[dict]:
 
 
 def _assign_splits(records: list[dict], seed: int = 42) -> dict[str, list[dict]]:
+    """Hold out whole rhymes. With 12 rhymes this is 9 train, 1 val, 2 test."""
     rng = random.Random(seed)
-    by_type: dict[str, list[dict]] = {"text": [], "object": [], "relation": []}
+    by_rhyme: dict[str, list[dict]] = {}
     for rec in records:
-        by_type.setdefault(rec["answer_type"], []).append(rec)
+        by_rhyme.setdefault(rec["rhyme_id"], []).append(rec)
+
+    rhyme_ids = sorted(by_rhyme)
+    rng.shuffle(rhyme_ids)
+    n = len(rhyme_ids)
+    n_test = 2 if n >= 6 else 1
+    n_val = 1 if n - n_test >= 2 else 0
+    test_ids = set(rhyme_ids[:n_test])
+    val_ids = set(rhyme_ids[n_test : n_test + n_val])
 
     splits = {"train": [], "val": [], "test": []}
-    for group in by_type.values():
-        rng.shuffle(group)
-        n = len(group)
-        n_train = max(1, int(n * 0.80))
-        n_val = max(1, int(n * 0.10)) if n >= 10 else max(1, n - n_train - 1)
-        # ensure all three get something when possible
-        if n >= 3:
-            n_train = int(n * 0.80)
-            n_val = max(1, int(n * 0.10))
-            n_test = n - n_train - n_val
-            if n_test < 1:
-                n_test = 1
-                n_train = n - n_val - n_test
+    for rhyme_id, group in by_rhyme.items():
+        if rhyme_id in test_ids:
+            split = "test"
+        elif rhyme_id in val_ids:
+            split = "val"
         else:
-            n_train, n_val, n_test = n, 0, 0
-
-        train = group[:n_train]
-        val = group[n_train : n_train + n_val]
-        test = group[n_train + n_val :]
-        for rec in train:
-            rec["split"] = "train"
-        for rec in val:
-            rec["split"] = "val"
-        for rec in test:
-            rec["split"] = "test"
-        splits["train"].extend(train)
-        splits["val"].extend(val)
-        splits["test"].extend(test)
+            split = "train"
+        for rec in group:
+            rec["split"] = split
+        splits[split].extend(group)
     return splits
 
 
@@ -146,13 +139,15 @@ def export(
     conn.close()
 
     splits = _assign_splits(all_records, seed=seed)
-    counts = {}
+    counts = {"split": "rhyme-held-out"}
     for split, rows in splits.items():
         path = out_dir / f"{split}.jsonl"
         with path.open("w", encoding="utf-8") as fh:
             for rec in rows:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        titles = sorted({rec["title"] for rec in rows})
         counts[split] = len(rows)
+        counts[f"{split}_rhymes"] = titles
 
     (out_dir / "summary.json").write_text(json.dumps(counts, indent=2), encoding="utf-8")
     return counts
